@@ -1,16 +1,38 @@
-# React + Vite
+# SkillForge – Skill Analyser Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SkillForge is a career planning and learning platform designed to help students develop technical skills, track their learning progress, and work towards their career goals.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- User Registration and Login
+- Personalized Student Dashboard
+- Course Browsing and Learning
+- Lesson-wise Learning Progress Tracking
+- Learning Insights
+- Achievements and Badges
+- Individual User Progress Tracking
 
-## React Compiler
+## Technology Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Frontend:** React.js, HTML, CSS, JavaScript, Vite
 
-## Expanding the ESLint configuration
+**Backend:** Node.js, Express.js
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**Database:** MySQL
+
+## Project Objective
+
+To provide students with a platform where they can learn technical skills, monitor their progress, and make informed career development decisions.
+
+## Getting Started
+
+1. Clone this repository.
+2. Install dependencies using `npm install`.
+3. Configure the backend database.
+4. Start the backend server.
+5. Start the frontend using `npm run dev`.
+
+---
+
+Developed as a college project.
+

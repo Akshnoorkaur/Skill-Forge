@@ -16,10 +16,9 @@ function Achievements() {
           throw new Error("User information not found.");
         }
 
-        const response = await fetch(
-          `http://localhost:5001/api/achievements/${user.user_id}`
-        );
-
+      const response = await fetch(
+  `${import.meta.env.VITE_API_URL}/api/achievements/${user.user_id}`
+);
         if (!response.ok) {
           throw new Error("Unable to load achievements.");
         }

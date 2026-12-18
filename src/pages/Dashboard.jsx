@@ -48,10 +48,10 @@ function Dashboard() {
         setLoading(true);
         setError("");
 
-        const [coursesResponse, progressResponse] = await Promise.all([
-          fetch(`http://localhost:5001/api/courses/enrolled/${userId}`),
-          fetch(`http://localhost:5001/api/progress/${userId}`)
-        ]);
+       const [coursesResponse, progressResponse] = await Promise.all([
+  fetch(`https://skillforge-backend-production.up.railway.app/api/courses/enrolled/${userId}`),
+  fetch(`https://skillforge-backend-production.up.railway.app/api/progress/${userId}`)
+]);
 
         if (!coursesResponse.ok || !progressResponse.ok) {
           throw new Error("Unable to fetch dashboard data.");

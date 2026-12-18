@@ -53,7 +53,7 @@ useEffect(() => {
     return;
   }
 
-  fetch(`http://localhost:5001/api/courses/enrolled/${userId}`)
+  fetch(`https://skillforge-backend-production.up.railway.app/api/courses/enrolled/${userId}`)
 
     .then((response) => {
       if (!response.ok) {

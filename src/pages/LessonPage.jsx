@@ -15,8 +15,7 @@ function LessonPage() {
     const [message, setMessage] = useState("");
 
     useEffect(() => {
-
-        fetch(`http://localhost:5001/api/courses/${courseId}/lessons`)
+fetch(`https://skillforge-backend-production.up.railway.app/api/courses/${courseId}/lessons`)
             .then(res => res.json())
             .then(data => {
 
@@ -53,8 +52,8 @@ function LessonPage() {
             setSaving(true);
             setMessage("");
 
-            const response = await fetch(
-                "http://localhost:5001/api/courses/complete-lesson",
+           const response = await fetch(
+  "https://skillforge-backend-production.up.railway.app/api/courses/complete-lesson",
                 {
                     method: "POST",
 

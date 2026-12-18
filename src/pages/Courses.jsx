@@ -43,9 +43,9 @@ function Courses() {
         setLoading(true);
         setError("");
 
-        const response = await fetch(
-          "http://localhost:5001/api/courses"
-        );
+       const response = await fetch(
+  `${import.meta.env.VITE_API_URL}/api/courses`
+);
 
         if (!response.ok) {
           throw new Error("Unable to fetch courses");
@@ -55,9 +55,9 @@ function Courses() {
         setCourses(data);
 
         if (userId) {
-          const enrolledResponse = await fetch(
-            `http://localhost:5001/api/courses/enrolled/${userId}`
-          );
+         const enrolledResponse = await fetch(
+  `${import.meta.env.VITE_API_URL}/api/courses/enrolled/${userId}`
+);
 
           if (!enrolledResponse.ok) {
             throw new Error("Unable to fetch your enrollments");
@@ -96,9 +96,8 @@ function Courses() {
       setEnrollingId(courseId);
       setMessage("");
       setError("");
-
-      const response = await fetch(
-        "http://localhost:5001/api/courses/enroll",
+const response = await fetch(
+    `${import.meta.env.VITE_API_URL}/api/courses/enroll`,
         {
           method: "POST",
           headers: {
@@ -159,9 +158,8 @@ function Courses() {
       setUnenrollingId(courseId);
       setMessage("");
       setError("");
-
-      const response = await fetch(
-        "http://localhost:5001/api/courses/unenroll",
+const response = await fetch(
+  "https://skillforge-backend-production.up.railway.app/api/courses/unenroll",
         {
           method: "DELETE",
           headers: {

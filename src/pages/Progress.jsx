@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import "../styles/Progress.css";
 
-const API = "http://localhost:5001/api/progress";
+const API = "https://skillforge-backend-production.up.railway.app/api/progress";
 
 function getLoggedInUserId() {
     try {

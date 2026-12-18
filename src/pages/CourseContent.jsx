@@ -16,7 +16,7 @@ function CourseContent() {
     useEffect(() => {
 
         // Fetch course details
-        fetch("http://localhost:5001/api/courses")
+     fetch(`${import.meta.env.VITE_API_URL}/api/courses`)
             .then(res => res.json())
             .then(data => {
                 const selectedCourse = data.find(
@@ -28,7 +28,7 @@ function CourseContent() {
             .catch(error => console.log("Course error:", error));
 
         // Fetch lessons
-        fetch(`http://localhost:5001/api/courses/${courseId}/lessons`)
+        fetch(`${import.meta.env.VITE_API_URL}/api/courses/${courseId}/lessons`)
             .then(res => res.json())
             .then(data => setLessons(data))
             .catch(error => console.log("Lessons error:", error));

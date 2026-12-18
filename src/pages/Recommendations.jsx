@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/Recommendations.css";
 
-const API = "http://localhost:5001/api";
+const API = "https://skillforge-backend-production.up.railway.app/api";
 
 function Recommendations() {
   const navigate = useNavigate();

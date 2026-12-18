@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Chart from "chart.js/auto";
 import "../styles/LearningInsightsPage.css";
 
-const API = "http://localhost:5001";
+const API = "https://skillforge-backend-production.up.railway.app";
 
 function LearningInsights() {
     const [courses, setCourses] = useState([]);

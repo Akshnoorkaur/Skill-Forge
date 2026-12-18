@@ -32,8 +32,8 @@ const Profile = () => {
 
                 // Fetch personal information and learning statistics
               const [profileResponse, progressResponse] = await Promise.all([
-  fetch(`https://skillforge-backend-production.up.railway.app/api/auth/profile/${userId}`),
-  fetch(`https://skillforge-backend-production.up.railway.app/api/progress/${userId}`)
+fetch(`https://skill-forge-production-181091f8.up.railway.app/api/auth/profile/${userId}`),
+fetch(`https://skill-forge-production-181091f8.up.railway.app/api/progress/${userId}`)
 ]);
 
                 const profileData = await profileResponse.json();
@@ -57,7 +57,7 @@ const Profile = () => {
                 // Fetch existing achievements
                 try {
                    const achievementResponse = await fetch(
-  `https://skillforge-backend-production.up.railway.app/api/achievements/${userId}`
+  `https://skill-forge-production-181091f8.up.railway.app/api/achievements/${userId}`
 );
 
                     const achievementData = await achievementResponse.json();

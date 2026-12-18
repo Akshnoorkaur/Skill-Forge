@@ -2,8 +2,7 @@
 import React, { useEffect, useState } from "react";
 import "../styles/Progress.css";
 
-const API = "https://skillforge-backend-production.up.railway.app/api/progress";
-
+const API = "https://skill-forge-production-181091f8.up.railway.app/api/progress";
 function getLoggedInUserId() {
     try {
         const user = JSON.parse(localStorage.getItem("user") || "{}");

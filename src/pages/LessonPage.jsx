@@ -15,7 +15,7 @@ function LessonPage() {
     const [message, setMessage] = useState("");
 
     useEffect(() => {
-fetch(`https://skillforge-backend-production.up.railway.app/api/courses/${courseId}/lessons`)
+fetch(`https://skill-forge-production-181091f8.up.railway.app/api/courses/${courseId}/lessons`)
             .then(res => res.json())
             .then(data => {
 
@@ -53,7 +53,7 @@ fetch(`https://skillforge-backend-production.up.railway.app/api/courses/${course
             setMessage("");
 
            const response = await fetch(
-  "https://skillforge-backend-production.up.railway.app/api/courses/complete-lesson",
+  "https://skill-forge-production-181091f8.up.railway.app/api/courses/complete-lesson",
                 {
                     method: "POST",
 

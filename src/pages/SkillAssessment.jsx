@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import "../styles/SkillAssessment.css";
 
-const API = "https://skillforge-backend-production.up.railway.app/api/assessment";
+const API = "https://skill-forge-production-181091f8.up.railway.app/api/assessment";
 
 function SkillAssessment() {
   const [assessmentData, setAssessmentData] = useState([]);

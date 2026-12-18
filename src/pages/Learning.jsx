@@ -53,7 +53,7 @@ useEffect(() => {
     return;
   }
 
-  fetch(`https://skillforge-backend-production.up.railway.app/api/courses/enrolled/${userId}`)
+  fetch(`https://skill-forge-production-181091f8.up.railway.app/api/courses/enrolled/${userId}`)
 
     .then((response) => {
       if (!response.ok) {

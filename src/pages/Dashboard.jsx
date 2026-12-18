@@ -49,8 +49,8 @@ function Dashboard() {
         setError("");
 
        const [coursesResponse, progressResponse] = await Promise.all([
-  fetch(`https://skillforge-backend-production.up.railway.app/api/courses/enrolled/${userId}`),
-  fetch(`https://skillforge-backend-production.up.railway.app/api/progress/${userId}`)
+  fetch(`https://skill-forge-production-181091f8.up.railway.app/api/courses/enrolled/${userId}`),
+  fetch(`https://skill-forge-production-181091f8.up.railway.app/api/progress/${userId}`)
 ]);
 
         if (!coursesResponse.ok || !progressResponse.ok) {

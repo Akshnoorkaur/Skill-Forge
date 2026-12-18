@@ -159,7 +159,8 @@ const response = await fetch(
       setMessage("");
       setError("");
 const response = await fetch(
-  "https://skillforge-backend-production.up.railway.app/api/courses/unenroll",
+  "https://skill-forge-production-181091f8.up.railway.app/api/courses/unenroll",
+  
         {
           method: "DELETE",
           headers: {

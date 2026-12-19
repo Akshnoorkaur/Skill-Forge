@@ -1,38 +1,45 @@
-
 import { NavLink } from "react-router-dom";
+import AppIcon from "./AppIcon";
 import "../styles/Sidebar.css";
 
-function Sidebar() {
-  return (
-    <aside className="sidebar">
+function Sidebar({ open = false, onClose }) {
+  const handleLinkClick = () => {
+    if (onClose) onClose();
+  };
 
-      <div className="brand">
-        🎓 SkillForge
+  return (
+    <aside className={`sidebar ${open ? "sidebar-open" : ""}`}>
+      <div className="sidebar-brand-row">
+        <div className="brand">🎓 SkillForge</div>
+        <button
+          type="button"
+          className="sidebar-close-btn"
+          aria-label="Close navigation"
+          onClick={onClose}
+        >
+          <AppIcon name="close" size={18} />
+        </button>
       </div>
 
       <nav className="sidebar-nav">
-
-        <NavLink to="/dashboard">🏠 Dashboard</NavLink>
-        {/* <NavLink to="/roadmap">🗺️ Career Roadmap</NavLink> */}
-        <NavLink to="/courses">📖 Explore Courses</NavLink>
-        <NavLink to="/learning">📚 My Learning</NavLink>
-        <NavLink to="/learning-insights">📊 Learning Insights</NavLink>
-        <NavLink to="/achievements">🏆 Achievements</NavLink>
-        <NavLink to="/progress">📈 Progress</NavLink>
-        <NavLink to="/assessment">🧠 Skill Assessment</NavLink>
-        <NavLink to="/recommendations">✨ Recommendations</NavLink>
-        <NavLink to="/profile">👤 Profile</NavLink>
-        <NavLink to="/settings">⚙️ Settings</NavLink>
-
+        <NavLink to="/dashboard" onClick={handleLinkClick}>🏠 Dashboard</NavLink>
+        <NavLink to="/roadmap" onClick={handleLinkClick}>🗺️ Career Roadmap</NavLink>
+        <NavLink to="/courses" onClick={handleLinkClick}>📖 Explore Courses</NavLink>
+        <NavLink to="/learning" onClick={handleLinkClick}>📚 My Learning</NavLink>
+        <NavLink to="/learning-insights" onClick={handleLinkClick}>📊 Learning Insights</NavLink>
+        <NavLink to="/achievements" onClick={handleLinkClick}>🏆 Achievements</NavLink>
+        <NavLink to="/progress" onClick={handleLinkClick}>📈 Progress</NavLink>
+        <NavLink to="/assessment" onClick={handleLinkClick}>🧠 Skill Assessment</NavLink>
+        <NavLink to="/recommendations" onClick={handleLinkClick}>✨ Recommendations</NavLink>
+        <NavLink to="/profile" onClick={handleLinkClick}>👤 Profile</NavLink>
+        <NavLink to="/settings" onClick={handleLinkClick}>⚙️ Settings</NavLink>
       </nav>
 
       <div className="sidebar-bottom">
-        <NavLink to="/login">↪ Logout</NavLink>
+        <NavLink to="/login" onClick={handleLinkClick}>↪ Logout</NavLink>
       </div>
-
     </aside>
   );
 }
 
 export default Sidebar;
-

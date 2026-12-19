@@ -7,7 +7,9 @@ function CareerRoadmap() {
   const [completedPhases, setCompletedPhases] = useState([0, 1]);
 
 const handleComplete = (index) => {
-  setCompletedPhases((prev) => [...prev, index]);
+  setCompletedPhases((prev) =>
+    prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index]
+  );
 };
 
   const roadmap = [
@@ -48,6 +50,12 @@ const handleComplete = (index) => {
     }
   ];
 
+  const totalPhases = roadmap.length;
+  const completedCount = completedPhases.filter((i) => i >= 0 && i < totalPhases).length;
+  const progressPercent = totalPhases ? Math.round((completedCount / totalPhases) * 100) : 0;
+  const inProgressCount = completedCount < totalPhases ? 1 : 0;
+  const upcomingCount = Math.max(0, totalPhases - completedCount - inProgressCount);
+
   return (
     <div className="career-roadmap-page">
 
@@ -66,7 +74,7 @@ const handleComplete = (index) => {
           </div>
           <div>
             <p>Overall Progress</p>
-            <h2>40%</h2>
+            <h2>{progressPercent}%</h2>
           </div>
         </div>
 
@@ -76,7 +84,7 @@ const handleComplete = (index) => {
           </div>
           <div>
             <p>Completed Phases</p>
-            <h2>2 / 5</h2>
+            <h2>{completedCount} / {totalPhases}</h2>
           </div>
         </div>
 
@@ -86,7 +94,7 @@ const handleComplete = (index) => {
           </div>
           <div>
             <p>In Progress</p>
-            <h2>1</h2>
+            <h2>{inProgressCount}</h2>
           </div>
         </div>
 
@@ -96,7 +104,7 @@ const handleComplete = (index) => {
           </div>
           <div>
             <p>Upcoming Phases</p>
-            <h2>2</h2>
+            <h2>{upcomingCount}</h2>
           </div>
         </div>
 
@@ -186,10 +194,21 @@ const handleComplete = (index) => {
 
           {status === "In Progress" && (
             <button
+              type="button"
               className="complete-phase-btn"
               onClick={() => handleComplete(index)}
             >
               Mark as Completed ✓
+            </button>
+          )}
+          {isCompleted && (
+            <button
+              type="button"
+              className="complete-phase-btn"
+              style={{ background: "rgba(255,255,255,0.08)" }}
+              onClick={() => handleComplete(index)}
+            >
+              Undo Completion
             </button>
           )}
 

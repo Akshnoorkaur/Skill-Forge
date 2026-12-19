@@ -7,6 +7,8 @@ import Learning from "./pages/Learning";
 import Layout from "./components/Layout";
 import Login from "./pages/Login";
 import SignUp from "./pages/SignUp";
+import ForgotPassword from "./pages/ForgotPassword";
+import CareerRoadmap from "./pages/CareerRoadmap";
 import Courses from "./pages/Courses";
 import CourseContent from "./pages/CourseContent";
 import LessonPage from "./pages/LessonPage";
@@ -46,6 +48,7 @@ function App() {
         {/* Authentication Pages */}
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<SignUp />} />
+        <Route path="/forgot" element={<ForgotPassword />} />
 
         {/* Course Content */}
         <Route
@@ -163,7 +166,7 @@ function App() {
           element={
             <ProtectedRoute>
               <Layout title="Career Roadmap">
-                <Placeholder title="Career Roadmap" />
+                <CareerRoadmap />
               </Layout>
             </ProtectedRoute>
           }
@@ -203,7 +206,7 @@ function App() {
         {/* Unknown Routes */}
         <Route
           path="*"
-          element={<Navigate to="/dashboard" replace />}
+          element={<Navigate to="/" replace />}
         />
 
       </Routes>

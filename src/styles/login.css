@@ -16,9 +16,10 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: auto;
+    overflow-x: clip;
+    overflow-y: visible;
     position: relative;
-    padding: 30px 0;
+    padding: 30px 16px;
 }
 
 /* BACKGROUND GLOW */
@@ -318,6 +319,137 @@
 
 .login-page .signup a:hover {
     text-decoration: underline;
+}
+
+.login-page .item-svg {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #6C63FF;
+    color: white;
+    flex-shrink: 0;
+}
+
+.login-page .field-svg {
+    color: #8B7BFF;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.login-page .login-box .login-eye-btn {
+    width: auto;
+    padding: 6px;
+    background: transparent;
+    border: none;
+    color: #a5b4fc;
+    border-radius: 8px;
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.login-page .login-box .login-eye-btn:hover {
+    transform: none;
+    box-shadow: none;
+    color: #fff;
+    background: rgba(255,255,255,0.08);
+}
+
+.login-page .login-box .google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.sf-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 2000;
+}
+
+.sf-modal-card {
+    width: 100%;
+    max-width: 440px;
+    background: #0e1326;
+    border: 1px solid rgba(124, 108, 255, 0.35);
+    border-radius: 20px;
+    padding: 26px;
+    color: #fff;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.sf-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.sf-modal-head h3 {
+    font-size: 20px;
+}
+
+.sf-modal-close {
+    width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    border-radius: 10px !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #fff !important;
+    display: grid;
+    place-items: center;
+}
+
+.sf-modal-text {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.sf-modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+.sf-btn-primary,
+.sf-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    width: auto !important;
+}
+
+.sf-btn-primary {
+    background: linear-gradient(135deg,#6C63FF,#9D4EDD);
+    color: #fff;
+    border: none;
+}
+
+.sf-btn-secondary {
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 /* RESPONSIVE */

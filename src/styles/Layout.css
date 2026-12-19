@@ -1,16 +1,42 @@
-
 .dashboard-layout {
   min-height: 100vh;
   background: #070B14;
+  overflow-x: clip;
 }
 
 .main-content {
   margin-left: 250px;
   min-height: 100vh;
   color: white;
+  width: calc(100% - 250px);
+  overflow-x: clip;
 }
 
 .page-content {
   padding: 30px;
   min-height: calc(100vh - 75px);
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .page-content {
+    padding: 18px 16px 28px;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 190;
+  }
 }

@@ -1,5 +1,6 @@
 
 import React, { useEffect, useState } from "react";
+import { apiFetch } from "../services/api";
 import "../styles/Profile.css";
 
 const Profile = () => {
@@ -32,8 +33,8 @@ const Profile = () => {
 
                 // Fetch personal information and learning statistics
               const [profileResponse, progressResponse] = await Promise.all([
-fetch(`https://skill-forge-production-181091f8.up.railway.app/api/auth/profile/${userId}`),
-fetch(`https://skill-forge-production-181091f8.up.railway.app/api/progress/${userId}`)
+apiFetch(`/api/auth/profile/${userId}`),
+apiFetch(`/api/progress/${userId}`)
 ]);
 
                 const profileData = await profileResponse.json();
@@ -56,8 +57,8 @@ fetch(`https://skill-forge-production-181091f8.up.railway.app/api/progress/${use
 
                 // Fetch existing achievements
                 try {
-                   const achievementResponse = await fetch(
-  `https://skill-forge-production-181091f8.up.railway.app/api/achievements/${userId}`
+                   const achievementResponse = await apiFetch(
+  `/api/achievements/${userId}`
 );
 
                     const achievementData = await achievementResponse.json();

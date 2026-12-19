@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import AppIcon from "../components/AppIcon";
+import { apiFetch } from "../services/api";
 import "../styles/SignUp.css";
 
 
@@ -47,11 +48,8 @@ function SignUp() {
     try {
       setLoading(true);
 
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/auth/register`, {
+      const response = await apiFetch("/api/auth/register", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
         body: JSON.stringify({
           name: name.trim(),
           email: email.trim(),
@@ -63,6 +61,13 @@ function SignUp() {
 
       if (!response.ok) {
         throw new Error(data.message || "SignUp failed!");
+      }
+
+      if (data.token && data.user) {
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
+        navigate("/dashboard");
+        return;
       }
 
       alert("SignUp successful!");

@@ -1,9 +1,8 @@
 
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { apiFetch } from "../services/api";
 import "../styles/Recommendations.css";
-
-const API = "https://skill-forge-production-181091f8.up.railway.app/api";
 
 function Recommendations() {
   const navigate = useNavigate();
@@ -29,8 +28,8 @@ function Recommendations() {
         }
 
         const [courseResponse, enrolledResponse] = await Promise.all([
-          fetch(`${API}/courses`),
-          fetch(`${API}/courses/enrolled/${userId}`)
+          apiFetch("/api/courses"),
+          apiFetch(`/api/courses/enrolled/${userId}`)
         ]);
 
         if (!courseResponse.ok) {

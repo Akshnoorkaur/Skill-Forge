@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from "react";
+import { apiFetch } from "../services/api";
 import "../styles/Learning.css";
 import { useNavigate } from "react-router-dom";
 
@@ -53,7 +54,7 @@ useEffect(() => {
     return;
   }
 
-  fetch(`https://skill-forge-production-181091f8.up.railway.app/api/courses/enrolled/${userId}`)
+  apiFetch(`/api/courses/enrolled/${userId}`)
 
     .then((response) => {
       if (!response.ok) {

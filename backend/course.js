@@ -1,15 +1,9 @@
 
 const express = require("express");
 const db = require("./db");
+const { requireAuth, requireSelf } = require("./middleware/auth");
 
 const router = express.Router();
-
-// =====================================
-// TEMPORARY TEST ROUTE
-// =====================================
-router.get("/check", (req, res) => {
-    res.send("COURSE ROUTER IS WORKING");
-});
 
 // =====================================
 // 1. GET ALL COURSES
@@ -38,7 +32,7 @@ router.get("/", (req, res) => {
 // =====================================
 // 2. ENROLL STUDENT IN A COURSE
 // =====================================
-router.post("/enroll", (req, res) => {
+router.post("/enroll", requireAuth, requireSelf((req) => req.body?.user_id), (req, res) => {
 
     const { user_id, course_id } = req.body;
 
@@ -145,7 +139,7 @@ router.post("/enroll", (req, res) => {
 // =====================================
 // 3. GET COURSES ENROLLED BY A STUDENT
 // =====================================
-router.get("/enrolled/:userId", (req, res) => {
+router.get("/enrolled/:userId", requireAuth, requireSelf((req) => req.params.userId), (req, res) => {
 
     const userId = req.params.userId;
 
@@ -216,7 +210,7 @@ router.get("/:courseId/lessons", (req, res) => {
 // =====================================
 // 5. GET COMPLETED LESSONS FOR A STUDENT
 // =====================================
-router.get("/:courseId/completed-lessons/:userId", (req, res) => {
+router.get("/:courseId/completed-lessons/:userId", requireAuth, requireSelf((req) => req.params.userId), (req, res) => {
 
     const { courseId, userId } = req.params;
 
@@ -255,7 +249,7 @@ router.get("/:courseId/completed-lessons/:userId", (req, res) => {
 // =====================================
 // 6. MARK LESSON AS COMPLETED
 // =====================================
-router.post("/complete-lesson", (req, res) => {
+router.post("/complete-lesson", requireAuth, requireSelf((req) => req.body?.userId), (req, res) => {
 
     const {
         userId,
@@ -502,7 +496,7 @@ router.post("/complete-lesson", (req, res) => {
 // =====================================
 // 7. UNENROLL STUDENT FROM A COURSE
 // =====================================
-router.delete("/unenroll", (req, res) => {
+router.delete("/unenroll", requireAuth, requireSelf((req) => req.body?.userId), (req, res) => {
 
     const { userId, courseId } = req.body;
 

@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { apiFetch } from "../services/api";
 import "../styles/LessonPage.css";
 
 function LessonPage() {
@@ -15,7 +16,7 @@ function LessonPage() {
     const [message, setMessage] = useState("");
 
     useEffect(() => {
-fetch(`https://skill-forge-production-181091f8.up.railway.app/api/courses/${courseId}/lessons`)
+apiFetch(`/api/courses/${courseId}/lessons`)
             .then(res => res.json())
             .then(data => {
 
@@ -52,8 +53,8 @@ fetch(`https://skill-forge-production-181091f8.up.railway.app/api/courses/${cour
             setSaving(true);
             setMessage("");
 
-           const response = await fetch(
-  "https://skill-forge-production-181091f8.up.railway.app/api/courses/complete-lesson",
+           const response = await apiFetch(
+  "/api/courses/complete-lesson",
                 {
                     method: "POST",
 

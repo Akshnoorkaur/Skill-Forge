@@ -1,11 +1,12 @@
 
 const express = require("express");
 const db = require("./db");
+const { requireAuth, requireSelf } = require("./middleware/auth");
 
 const router = express.Router();
 
 // GET ALL ACHIEVEMENTS FOR A STUDENT
-router.get("/:userId", (req, res) => {
+router.get("/:userId", requireAuth, requireSelf((req) => req.params.userId), (req, res) => {
 
     const userId = Number(req.params.userId);
 

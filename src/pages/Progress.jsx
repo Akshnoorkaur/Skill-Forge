@@ -1,8 +1,7 @@
 
 import React, { useEffect, useState } from "react";
+import { apiFetch } from "../services/api";
 import "../styles/Progress.css";
-
-const API = "https://skill-forge-production-181091f8.up.railway.app/api/progress";
 function getLoggedInUserId() {
     try {
         const user = JSON.parse(localStorage.getItem("user") || "{}");
@@ -33,7 +32,7 @@ function Progress() {
                 setLoading(true);
                 setError("");
 
-                const response = await fetch(`${API}/${userId}`);
+                const response = await apiFetch(`/api/progress/${userId}`);
 
                 if (!response.ok) {
                     throw new Error("Unable to fetch learning progress.");

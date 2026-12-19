@@ -1,8 +1,7 @@
 
 import React, { useState, useEffect } from "react";
+import { apiFetch } from "../services/api";
 import "../styles/SkillAssessment.css";
-
-const API = "https://skill-forge-production-181091f8.up.railway.app/api/assessment";
 
 function SkillAssessment() {
   const [assessmentData, setAssessmentData] = useState([]);
@@ -23,7 +22,7 @@ function SkillAssessment() {
         setLoading(true);
         setError("");
 
-        const response = await fetch(API);
+        const response = await apiFetch("/api/assessment");
 
         if (!response.ok) {
           throw new Error("Failed to load assessments.");
@@ -46,8 +45,8 @@ function SkillAssessment() {
     try {
       setError("");
 
-      const response = await fetch(
-        `${API}/${assessment.assessment_id}/questions`
+      const response = await apiFetch(
+        `/api/assessment/${assessment.assessment_id}/questions`
       );
 
       if (!response.ok) {
@@ -119,7 +118,7 @@ function SkillAssessment() {
           selectedOption: answers[item.index]
         }));
 
-      const response = await fetch(`${API}/submit`, {
+      const response = await apiFetch("/api/assessment/submit", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

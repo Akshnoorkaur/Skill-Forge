@@ -23,8 +23,9 @@ import Settings from "./pages/Settings";
 // Protected Route
 function ProtectedRoute({ children }) {
   const user = localStorage.getItem("user");
+  const token = localStorage.getItem("token");
 
-  if (!user) {
+  if (!user || !token) {
     return <Navigate to="/login" replace />;
   }
 

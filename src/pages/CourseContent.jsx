@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { apiFetch } from "../services/api";
 import "../styles/CourseContent.css";
 
 function CourseContent() {
@@ -16,7 +17,7 @@ function CourseContent() {
     useEffect(() => {
 
         // Fetch course details
-     fetch(`${import.meta.env.VITE_API_URL}/api/courses`)
+     apiFetch("/api/courses")
             .then(res => res.json())
             .then(data => {
                 const selectedCourse = data.find(
@@ -28,7 +29,7 @@ function CourseContent() {
             .catch(error => console.log("Course error:", error));
 
         // Fetch lessons
-        fetch(`${import.meta.env.VITE_API_URL}/api/courses/${courseId}/lessons`)
+        apiFetch(`/api/courses/${courseId}/lessons`)
             .then(res => res.json())
             .then(data => setLessons(data))
             .catch(error => console.log("Lessons error:", error));

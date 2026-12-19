@@ -1,9 +1,8 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Chart from "chart.js/auto";
+import { apiFetch } from "../services/api";
 import "../styles/LearningInsightsPage.css";
-
-const API = "https://skill-forge-production-181091f8.up.railway.app";
 
 function LearningInsights() {
     const [courses, setCourses] = useState([]);
@@ -36,8 +35,8 @@ function LearningInsights() {
         try {
             setError("");
 
-            const response = await fetch(
-                `${API}/api/courses/enrolled/${userId}`
+            const response = await apiFetch(
+                `/api/courses/enrolled/${userId}`
             );
 
             if (!response.ok) {

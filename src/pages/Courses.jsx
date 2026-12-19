@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from "react";
+import { apiFetch } from "../services/api";
 import "../styles/Courses.css";
 
 function Courses() {
@@ -43,8 +44,8 @@ function Courses() {
         setLoading(true);
         setError("");
 
-       const response = await fetch(
-  `${import.meta.env.VITE_API_URL}/api/courses`
+       const response = await apiFetch(
+  "/api/courses"
 );
 
         if (!response.ok) {
@@ -55,8 +56,8 @@ function Courses() {
         setCourses(data);
 
         if (userId) {
-         const enrolledResponse = await fetch(
-  `${import.meta.env.VITE_API_URL}/api/courses/enrolled/${userId}`
+         const enrolledResponse = await apiFetch(
+  `/api/courses/enrolled/${userId}`
 );
 
           if (!enrolledResponse.ok) {
@@ -96,8 +97,8 @@ function Courses() {
       setEnrollingId(courseId);
       setMessage("");
       setError("");
-const response = await fetch(
-    `${import.meta.env.VITE_API_URL}/api/courses/enroll`,
+const response = await apiFetch(
+    "/api/courses/enroll",
         {
           method: "POST",
           headers: {
@@ -158,8 +159,8 @@ const response = await fetch(
       setUnenrollingId(courseId);
       setMessage("");
       setError("");
-const response = await fetch(
-  "https://skill-forge-production-181091f8.up.railway.app/api/courses/unenroll",
+const response = await apiFetch(
+  "/api/courses/unenroll",
   
         {
           method: "DELETE",

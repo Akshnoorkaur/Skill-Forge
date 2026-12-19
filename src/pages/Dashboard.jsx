@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { apiFetch } from "../services/api";
 import "../styles/Dashboard.css";
 
 function Dashboard() {
@@ -49,8 +50,8 @@ function Dashboard() {
         setError("");
 
        const [coursesResponse, progressResponse] = await Promise.all([
-  fetch(`https://skill-forge-production-181091f8.up.railway.app/api/courses/enrolled/${userId}`),
-  fetch(`https://skill-forge-production-181091f8.up.railway.app/api/progress/${userId}`)
+  apiFetch(`/api/courses/enrolled/${userId}`),
+  apiFetch(`/api/progress/${userId}`)
 ]);
 
         if (!coursesResponse.ok || !progressResponse.ok) {

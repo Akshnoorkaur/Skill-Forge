@@ -2,6 +2,7 @@
 const express = require("express");
 const router = express.Router();
 const db = require("./db");
+const { requireAuth, requireSelf } = require("./middleware/auth");
 
 // GET ALL ASSESSMENTS
 router.get("/", (req, res) => {
@@ -83,7 +84,7 @@ router.get("/:assessmentId/questions", (req, res) => {
 
 
 // SUBMIT ASSESSMENT
-router.post("/submit", (req, res) => {
+router.post("/submit", requireAuth, requireSelf((req) => req.body?.userId), (req, res) => {
     const { userId, assessmentId, answers } = req.body;
 
     if (
@@ -280,7 +281,7 @@ router.post("/submit", (req, res) => {
 
 
 // GET USER ASSESSMENT HISTORY
-router.get("/results/:userId", (req, res) => {
+router.get("/results/:userId", requireAuth, requireSelf((req) => req.params.userId), (req, res) => {
     const userId = Number(req.params.userId);
 
     if (!Number.isInteger(userId) || userId <= 0) {

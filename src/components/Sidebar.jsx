@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
 import AppIcon from "./AppIcon";
+import { clearAuthSession } from "../services/api";
 import "../styles/Sidebar.css";
 
 function Sidebar({ open = false, onClose }) {
@@ -36,7 +37,15 @@ function Sidebar({ open = false, onClose }) {
       </nav>
 
       <div className="sidebar-bottom">
-        <NavLink to="/login" onClick={handleLinkClick}>↪ Logout</NavLink>
+        <NavLink
+          to="/login"
+          onClick={() => {
+            clearAuthSession();
+            handleLinkClick();
+          }}
+        >
+          ↪ Logout
+        </NavLink>
       </div>
     </aside>
   );

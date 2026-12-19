@@ -2,16 +2,28 @@
 const express = require("express");
 const bcrypt = require("bcrypt");
 const db = require("./db");
+const { signToken, requireAuth, requireSelf, createRateLimiter } = require("./middleware/auth");
 
 const router = express.Router();
+const authLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 25 });
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // USER REGISTRATION
-router.post("/register", (req, res) => {
+router.post("/register", authLimiter, (req, res) => {
     const { name, email, password } = req.body;
 
     if (!name || !email || !password) {
         return res.status(400).json({
             message: "Please fill all fields"
+        });
+    }
+
+    const normalizedEmail = String(email).trim().toLowerCase();
+    const trimmedName = String(name).trim();
+
+    if (!EMAIL_REGEX.test(normalizedEmail)) {
+        return res.status(400).json({
+            message: "Please enter a valid email address"
         });
     }
 
@@ -21,9 +33,9 @@ router.post("/register", (req, res) => {
         });
     }
 
-    const checkSql = "SELECT * FROM users WHERE email = ?";
+    const checkSql = "SELECT user_id FROM users WHERE email = ?";
 
-    db.query(checkSql, [email], async (err, result) => {
+    db.query(checkSql, [normalizedEmail], async (err, result) => {
 
         if (err) {
             console.error(err);
@@ -48,7 +60,7 @@ router.post("/register", (req, res) => {
 
             db.query(
                 insertSql,
-                [name, email, hashedPassword],
+                [trimmedName, normalizedEmail, hashedPassword],
                 (err, insertResult) => {
 
                     if (err) {
@@ -90,10 +102,22 @@ router.post("/register", (req, res) => {
                                 });
                             }
 
+                            const token = signToken({
+                                userId: newUserId,
+                                email: normalizedEmail,
+                                name: trimmedName
+                            });
+
                             res.status(201).json({
                                 message: "Registration successful!",
                                 user_id: newUserId,
-                                enrolled_courses: enrollmentResult.affectedRows
+                                enrolled_courses: enrollmentResult.affectedRows,
+                                token,
+                                user: {
+                                    user_id: newUserId,
+                                    name: trimmedName,
+                                    email: normalizedEmail
+                                }
                             });
                         }
                     );
@@ -112,7 +136,7 @@ router.post("/register", (req, res) => {
 
 
 // USER LOGIN
-router.post("/login", (req, res) => {
+router.post("/login", authLimiter, (req, res) => {
 
     const { email, password } = req.body;
 
@@ -122,9 +146,10 @@ router.post("/login", (req, res) => {
         });
     }
 
-    const sql = "SELECT * FROM users WHERE email = ?";
+    const normalizedEmail = String(email).trim().toLowerCase();
+    const sql = "SELECT user_id, name, email, password_hash FROM users WHERE email = ?";
 
-    db.query(sql, [email], async (err, result) => {
+    db.query(sql, [normalizedEmail], async (err, result) => {
 
         if (err) {
             console.error("LOGIN DATABASE ERROR:", err);
@@ -154,8 +179,15 @@ router.post("/login", (req, res) => {
                 });
             }
 
+            const token = signToken({
+                userId: user.user_id,
+                email: user.email,
+                name: user.name
+            });
+
             res.json({
                 message: "Login successful!",
+                token,
                 user: {
                     user_id: user.user_id,
                     name: user.name,
@@ -173,8 +205,12 @@ router.post("/login", (req, res) => {
     });
 });
 
-// GET LOGGED-IN USER PROFILE
-router.get("/profile/:userId", (req, res) => {
+// GET LOGGED-IN USER PROFILE (protected + self-only)
+router.get(
+    "/profile/:userId",
+    requireAuth,
+    requireSelf((req) => req.params.userId),
+    (req, res) => {
     const userId = req.params.userId;
 
     const sql = `

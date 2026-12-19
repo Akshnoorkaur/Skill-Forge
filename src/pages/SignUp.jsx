@@ -1,6 +1,7 @@
 
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import AppIcon from "../components/AppIcon";
 import "../styles/SignUp.css";
 
 
@@ -97,17 +98,17 @@ function SignUp() {
           <div className="signUp-features">
 
             <div className="signUp-item">
-              <i className="fa-solid fa-graduation-cap"></i>
+              <AppIcon name="graduate" size={18} style={{ color: "#8B7BFF" }} />
               <span>Learn new skills</span>
             </div>
 
             <div className="signUp-item">
-              <i className="fa-solid fa-chart-line"></i>
+              <AppIcon name="chart" size={18} style={{ color: "#8B7BFF" }} />
               <span>Track your progress</span>
             </div>
 
             <div className="signUp-item">
-              <i className="fa-solid fa-route"></i>
+              <AppIcon name="road" size={18} style={{ color: "#8B7BFF" }} />
               <span>Build your career roadmap</span>
             </div>
 
@@ -124,7 +125,7 @@ function SignUp() {
           <form onSubmit={handleSignUp}>
 
             <div className="signUp-input-box">
-              <i className="fa-solid fa-user"></i>
+              <AppIcon name="user" size={17} style={{ color: "#8B7BFF", marginRight: 12 }} />
 
               <input
                 type="text"
@@ -135,7 +136,7 @@ function SignUp() {
             </div>
 
             <div className="signUp-input-box">
-              <i className="fa-solid fa-envelope"></i>
+              <AppIcon name="mail" size={17} style={{ color: "#8B7BFF", marginRight: 12 }} />
 
               <input
                 type="email"
@@ -146,7 +147,7 @@ function SignUp() {
             </div>
 
             <div className="signUp-input-box">
-              <i className="fa-solid fa-venus-mars"></i>
+              <AppIcon name="user" size={17} style={{ color: "#8B7BFF", marginRight: 12 }} />
 
               <select
                 value={gender}
@@ -160,7 +161,7 @@ function SignUp() {
             </div>
 
             <div className="signUp-input-box">
-              <i className="fa-solid fa-lock"></i>
+              <AppIcon name="lock" size={17} style={{ color: "#8B7BFF", marginRight: 12 }} />
 
               <input
                 type={showPassword ? "text" : "password"}
@@ -169,14 +170,19 @@ function SignUp() {
                 onChange={(e) => setPassword(e.target.value)}
               />
 
-              <i
-                className={`fa-solid ${showPassword ? "fa-eye-slash" : "fa-eye"} signUp-eye`}
+              <button
+                type="button"
+                className="signUp-eye"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                style={{ background: "transparent", border: "none", color: "#a5b4fc", cursor: "pointer", padding: 4 }}
                 onClick={() => setShowPassword(!showPassword)}
-              ></i>
+              >
+                <AppIcon name={showPassword ? "eyeOff" : "eye"} size={17} />
+              </button>
             </div>
 
             <div className="signUp-input-box">
-              <i className="fa-solid fa-lock"></i>
+              <AppIcon name="lock" size={17} style={{ color: "#8B7BFF", marginRight: 12 }} />
 
               <input
                 type={showConfirm ? "text" : "password"}
@@ -185,10 +191,15 @@ function SignUp() {
                 onChange={(e) => setConfirmPassword(e.target.value)}
               />
 
-              <i
-                className={`fa-solid ${showConfirm ? "fa-eye-slash" : "fa-eye"} signUp-eye`}
+              <button
+                type="button"
+                className="signUp-eye"
+                aria-label={showConfirm ? "Hide confirm password" : "Show confirm password"}
+                style={{ background: "transparent", border: "none", color: "#a5b4fc", cursor: "pointer", padding: 4 }}
                 onClick={() => setShowConfirm(!showConfirm)}
-              ></i>
+              >
+                <AppIcon name={showConfirm ? "eyeOff" : "eye"} size={17} />
+              </button>
             </div>
 
             {error && (

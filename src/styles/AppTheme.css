@@ -1,0 +1,239 @@
+/* ==================== GLOBAL LOGGED-IN VISUAL ELEVATION ==================== */
+
+.dashboard-layout {
+  position: relative;
+  background: radial-gradient(circle at 12% 0%, rgba(109, 40, 217, 0.14), transparent 38%),
+              radial-gradient(circle at 92% 90%, rgba(79, 70, 229, 0.12), transparent 40%),
+              #060913;
+}
+
+.dash-ambient {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(115px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.28;
+}
+
+.dash-ambient-1 {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, #7c3aed, transparent 70%);
+  top: -120px;
+  right: 8%;
+}
+
+.dash-ambient-2 {
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, #4f46e5, transparent 70%);
+  bottom: -100px;
+  left: 220px;
+}
+
+.main-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Smooth page enter transition */
+.page-content > * {
+  animation: sfPageEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sfPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Cohesive dark glassmorphic surface elevation across authenticated pages */
+.dashboard-layout .stat-card,
+.dashboard-layout .course-card,
+.dashboard-layout .recommendation-card,
+.dashboard-layout .score-card,
+.dashboard-layout .goal-card,
+.dashboard-layout .streak-card,
+.dashboard-layout .settings-card,
+.dashboard-layout .settings-navigation,
+.dashboard-layout .overview-card,
+.dashboard-layout .roadmap-card,
+.dashboard-layout .career-selection,
+.dashboard-layout .achievement-card,
+.dashboard-layout .profile-card,
+.dashboard-layout .assessment-card {
+  background: rgba(15, 21, 40, 0.78) !important;
+  border: 1px solid rgba(148, 163, 184, 0.14) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.dashboard-layout .stat-card:hover,
+.dashboard-layout .course-card:hover,
+.dashboard-layout .overview-card:hover,
+.dashboard-layout .roadmap-card:hover,
+.dashboard-layout .achievement-card:hover,
+.dashboard-layout .assessment-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(139, 92, 246, 0.45) !important;
+  box-shadow: 0 18px 42px rgba(109, 40, 217, 0.22);
+}
+
+/* Gradient pill buttons & interactive polish */
+.dashboard-layout .continue-button,
+.dashboard-layout .complete-phase-btn,
+.dashboard-layout .enroll-btn,
+.dashboard-layout .start-btn {
+  background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 60%, #a855f7 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 8px 22px rgba(124, 58, 237, 0.34);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.dashboard-layout .continue-button:hover,
+.dashboard-layout .complete-phase-btn:hover,
+.dashboard-layout .enroll-btn:hover,
+.dashboard-layout .start-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(139, 92, 246, 0.48);
+  filter: brightness(1.06);
+}
+
+/* Navbar upgrades */
+.navbar {
+  background: rgba(8, 12, 26, 0.8) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12) !important;
+}
+
+.navbar-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.navbar-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #86efac;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.navbar-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.navbar-search:focus {
+  border-color: #8b5cf6 !important;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
+}
+
+.notification-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(148, 163, 184, 0.14) !important;
+  text-decoration: none;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+
+.notification-btn:hover {
+  border-color: rgba(139, 92, 246, 0.45) !important;
+  background: rgba(139, 92, 246, 0.16) !important;
+  transform: translateY(-1px);
+}
+
+.user-info {
+  text-decoration: none;
+  padding: 4px 10px 4px 4px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.user-info:hover {
+  border-color: rgba(139, 92, 246, 0.35);
+  background: rgba(139, 92, 246, 0.1);
+}
+
+/* Sidebar glass refinement */
+.sidebar {
+  background: rgba(8, 12, 26, 0.92) !important;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-right: 1px solid rgba(148, 163, 184, 0.12) !important;
+}
+
+.brand {
+  background: linear-gradient(90deg, #ffffff 10%, #c4b5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+.sidebar-nav a.active {
+  background: linear-gradient(100deg, #6d28d9, #9333ea) !important;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.38) !important;
+}
+
+/* Make Settings page blend smoothly inside Layout */
+.dashboard-layout .settings-page {
+  min-height: auto;
+  padding: 6px 0 32px;
+  background: transparent;
+}
+
+/* Custom sleek dark scrollbar */
+.dashboard-layout ::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.dashboard-layout ::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.35);
+}
+
+.dashboard-layout ::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.38);
+  border-radius: 999px;
+}
+
+.dashboard-layout ::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 139, 250, 0.62);
+}
+
+@media (max-width: 640px) {
+  .navbar-status-pill {
+    display: none;
+  }
+
+  .dash-ambient-2 {
+    left: -80px;
+  }
+}

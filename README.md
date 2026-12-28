@@ -49,6 +49,8 @@ flowchart LR
 - **Courses & Lessons (`/courses`, `/course/:courseId`, `/course/:courseId/lesson/:lessonId`)**: Browse catalog, enroll/unenroll, view lessons, and record completion + active learning time.
 - **Career Roadmap (`/roadmap`)**: Dynamic phase progress tracking (`Completed`, `In Progress`, `Upcoming`) with toggleable completion.
 - **Timed Skill Assessments (`/assessment`)**: MySQL-backed quiz engine that never exposes answer keys to the client before submission and grades responses server-side.
+- **Personalized SkillForge AI Mentor**: Floating glassmorphic AI assistant available on every logged-in page — analyzes the student's real MySQL progress, enrolled courses, and quiz scores to suggest next steps, roadmaps, portfolio projects, and interview prep (supports `GEMINI_API_KEY` with a built-in smart mentor engine fallback).
+- **Complete Settings & Strong Password Policy (`/settings`)**: Working **Edit Profile**, **Change Password** (enforced on both frontend & backend: min 8 characters, uppercase, lowercase, and numbers with live checklist), **Notification Preferences**, **Privacy Settings**, and **Appearance** preferences saved in MySQL (`user_preferences`).
 - **Learning Insights, Progress, Achievements & Recommendations**: Real-time charts (`Chart.js`), milestone badges, and personalized next-step suggestions.
 
 ---
@@ -106,6 +108,8 @@ DB_PASSWORD=your_mysql_password
 DB_NAME=your_database_name
 FRONTEND_URL=https://skill-forge-pi-two.vercel.app
 JWT_SECRET=a_long_random_secret_string
+# Optional: enables live Gemini 2.0 Flash responses inside SkillForge AI Mentor
+GEMINI_API_KEY=your_gemini_api_key_optional
 ```
 
 ---

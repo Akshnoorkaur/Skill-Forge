@@ -2,6 +2,8 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import AppIcon from "../components/AppIcon";
+import PasswordRules from "../components/PasswordRules";
+import { checkPasswordStrength } from "../utils/password";
 import { apiFetch } from "../services/api";
 import "../styles/SignUp.css";
 
@@ -35,8 +37,9 @@ function SignUp() {
       return;
     }
 
-    if (password.length < 8) {
-      setError("Password must be at least 8 characters.");
+    const strength = checkPasswordStrength(password);
+    if (!strength.valid) {
+      setError(strength.error);
       return;
     }
 
@@ -184,6 +187,10 @@ function SignUp() {
               >
                 <AppIcon name={showPassword ? "eyeOff" : "eye"} size={17} />
               </button>
+            </div>
+
+            <div style={{ margin: "-6px 0 12px" }}>
+              <PasswordRules password={password} />
             </div>
 
             <div className="signUp-input-box">

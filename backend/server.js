@@ -7,6 +7,7 @@ const courseRoutes = require("./course");
 const achievementRoutes = require("./achievement");
 const progressRoutes = require("./progress");
 const assessmentRoutes = require("./assessment");
+const aiRoutes = require("./ai");
 const { requireAuth } = require("./middleware/auth");
 const db = require("./db");
 
@@ -61,6 +62,7 @@ app.use("/api/courses", courseRoutes);
 app.use("/api/achievements", achievementRoutes);
 app.use("/api/progress", progressRoutes);
 app.use("/api/assessment", assessmentRoutes);
+app.use("/api/ai", aiRoutes);
 
 // Authenticated self endpoint (replaces insecure public GET /api/users dump)
 app.get("/api/users/me", requireAuth, (req, res) => {

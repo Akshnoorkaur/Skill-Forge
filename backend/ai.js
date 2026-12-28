@@ -160,6 +160,17 @@ function buildSmartReply(message, ctx, page) {
     };
   }
 
+  if (/physics|chemistry|biology|math|english|economics|history|civics|10th|11th|12th|board|ncert|notes|formula/.test(q)) {
+    return {
+      reply: `Great news, **${ctx.firstName}**! SkillForge now includes full **Class 10th–12th Courses & Revision Notes** alongside coding:\n\n• **Physics:** Motion, Electricity, Optics & Modern Physics + formula sheets\n• **Chemistry:** Atomic Structure, Acids/Bases, Organic & Electrochemistry\n• **Biology:** Cell Division, Genetics, Human Physiology & Biotechnology\n• **Mathematics:** Quadratics, AP, Trigonometry, Calculus & Probability\n• **English:** Grammar, Writing Templates & Literature Analysis\n• **Economics & History/Civics:** Demand/Supply, GDP, Freedom Movement & Constitution\n\nOpen **Explore Courses**, filter by **Class 10–12**, and click **Open Notes & Chapters**!`,
+      suggestions: ["What should I study next?", "Analyze my progress", "Interview prep plan"],
+      actions: [
+        { label: "Class 10–12 Courses", to: "/courses" },
+        { label: "My Learning", to: "/learning" },
+      ],
+    };
+  }
+
   if (/badge|achievement|streak|reward|xp/.test(q)) {
     return {
       reply: `Unlock more **Achievements & Streaks** on SkillForge by:\n\n• Completing lessons consistently inside **My Learning**.\n• Finishing a full course to reach **100%** progress.\n• Scoring strongly on **Skill Assessments**.\n• Keeping your **Notification Preferences** enabled in Settings for learning reminders!`,

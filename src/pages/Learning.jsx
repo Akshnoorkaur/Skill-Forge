@@ -2,6 +2,11 @@
 import { useState, useEffect } from "react";
 import { apiFetch } from "../services/api";
 import AppIcon from "../components/AppIcon";
+import {
+  ACADEMIC_COURSES,
+  getEnrolledAcademicIds,
+  getCompletedAcademicLessons,
+} from "../data/studyLibrary";
 import "../styles/Learning.css";
 import { useNavigate } from "react-router-dom";
 
@@ -85,7 +90,30 @@ useEffect(() => {
         };
       });
 
-      setCourses(updatedCourses);
+      const academicIds = getEnrolledAcademicIds();
+      const completedAcademic = getCompletedAcademicLessons();
+      const academicEnrolled = ACADEMIC_COURSES.filter((c) =>
+        academicIds.includes(c.course_id)
+      ).map((c) => {
+        const doneCount = c.lessons.filter((l) =>
+          completedAcademic.includes(l.lesson_id)
+        ).length;
+        const pct = c.lessons.length
+          ? Math.round((doneCount / c.lessons.length) * 100)
+          : 0;
+        return {
+          id: c.course_id,
+          name: c.course_name,
+          category: c.category,
+          description: c.description,
+          lessons: c.total_lessons,
+          progress: pct,
+          icon: <AppIcon name={c.icon} size={20} />,
+          color: c.variant === "cyan" ? "react" : c.variant === "emerald" ? "sql" : "java"
+        };
+      });
+
+      setCourses([...updatedCourses, ...academicEnrolled]);
       setLoading(false);
     })
 

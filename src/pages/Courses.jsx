@@ -1,13 +1,20 @@
-
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { apiFetch } from "../services/api";
 import AppIcon, { CosmicIconBadge } from "../components/AppIcon";
+import {
+  ACADEMIC_COURSES,
+  getEnrolledAcademicIds,
+  saveEnrolledAcademicIds,
+} from "../data/studyLibrary";
 import "../styles/Courses.css";
+import "../styles/StudyNotes.css";
 
 function Courses() {
-
+  const navigate = useNavigate();
   const [courses, setCourses] = useState([]);
   const [enrolledIds, setEnrolledIds] = useState([]);
+  const [academicEnrolled, setAcademicEnrolled] = useState(getEnrolledAcademicIds);
   const [search, setSearch] = useState("");
   const [activeFilter, setActiveFilter] = useState("All");
   const [loading, setLoading] = useState(true);
@@ -16,7 +23,6 @@ function Courses() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
-  // Get logged-in student
   const getUserId = () => {
     try {
       const user = JSON.parse(localStorage.getItem("user") || "{}");
@@ -28,66 +34,59 @@ function Courses() {
 
   const userId = getUserId();
 
-  // Course icons and colors
   const courseDetails = {
-    "Java Programming": { icon: <AppIcon name="code" size={20} />, color: "java" },
-    "Python": { icon: <AppIcon name="brain" size={20} />, color: "python" },
-    "React.js": { icon: <AppIcon name="atom" size={20} animate="spin" />, color: "react" },
-    "HTML & CSS": { icon: <AppIcon name="globe" size={20} />, color: "html" },
-    "SQL & Database": { icon: <AppIcon name="database" size={20} />, color: "sql" }
+    "Java Programming": { icon: "code", variant: "violet" },
+    Python: { icon: "brain", variant: "cyan" },
+    "React.js": { icon: "atom", variant: "cyan", animate: "spin" },
+    "HTML & CSS": { icon: "globe", variant: "amber" },
+    "SQL & Database": { icon: "database", variant: "emerald" },
   };
 
-  // Fetch all courses and student's enrollments
   useEffect(() => {
-
     const fetchCourses = async () => {
       try {
         setLoading(true);
         setError("");
 
-       const response = await apiFetch(
-  "/api/courses"
-);
-
-        if (!response.ok) {
-          throw new Error("Unable to fetch courses");
+        const response = await apiFetch("/api/courses");
+        if (response.ok) {
+          const data = await response.json();
+          setCourses(Array.isArray(data) ? data : []);
+        } else {
+          setCourses([]);
         }
-
-        const data = await response.json();
-        setCourses(data);
 
         if (userId) {
-         const enrolledResponse = await apiFetch(
-  `/api/courses/enrolled/${userId}`
-);
-
-          if (!enrolledResponse.ok) {
-            throw new Error("Unable to fetch your enrollments");
+          const enrolledResponse = await apiFetch(`/api/courses/enrolled/${userId}`);
+          if (enrolledResponse.ok) {
+            const enrolledData = await enrolledResponse.json();
+            setEnrolledIds(
+              Array.isArray(enrolledData)
+                ? enrolledData.map((course) => Number(course.course_id))
+                : []
+            );
           }
-
-          const enrolledData = await enrolledResponse.json();
-
-          setEnrolledIds(
-            enrolledData.map(course => Number(course.course_id))
-          );
-        } else {
-          setEnrolledIds([]);
         }
-
       } catch (err) {
         console.log("Courses Error:", err);
-        setError(err.message || "Something went wrong.");
+        setError("Some live courses could not load. Class 10–12 study courses are ready below.");
       } finally {
         setLoading(false);
       }
     };
 
     fetchCourses();
-
   }, [userId]);
 
-  // Enroll student
-  const handleEnroll = async (courseId) => {
+  const handleEnroll = async (course) => {
+    if (course.isAcademic) {
+      const next = [...new Set([...academicEnrolled, course.course_id])];
+      setAcademicEnrolled(next);
+      saveEnrolledAcademicIds(next);
+      setMessage(`Enrolled in ${course.course_name}! Open its study notes anytime.`);
+      setError("");
+      return;
+    }
 
     if (!userId) {
       setMessage("Please log in to enroll in a course.");
@@ -95,321 +94,231 @@ function Courses() {
     }
 
     try {
-      setEnrollingId(courseId);
+      setEnrollingId(course.course_id);
       setMessage("");
       setError("");
-const response = await apiFetch(
-    "/api/courses/enroll",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            user_id: Number(userId),
-            course_id: Number(courseId)
-          })
-        }
-      );
-
+      const response = await apiFetch("/api/courses/enroll", {
+        method: "POST",
+        body: JSON.stringify({
+          user_id: Number(userId),
+          course_id: Number(course.course_id),
+        }),
+      });
       const data = await response.json();
 
       if (!response.ok) {
         if (response.status === 409) {
-          setEnrolledIds(prev =>
-            [...new Set([...prev, Number(courseId)])]
-          );
+          setEnrolledIds((prev) => [...new Set([...prev, Number(course.course_id)])]);
           setMessage("You are already enrolled in this course.");
           return;
         }
-
         throw new Error(data.message || "Enrollment failed.");
       }
 
-      setEnrolledIds(prev => [...prev, Number(courseId)]);
-
-      setMessage(
-        "Successfully enrolled! You can find this course in My Learning."
-      );
-
+      setEnrolledIds((prev) => [...new Set([...prev, Number(course.course_id)])]);
+      setMessage(`Enrolled in ${course.course_name}!`);
     } catch (err) {
-      console.log("Enrollment Error:", err);
-      setError(err.message || "Unable to enroll. Please try again.");
+      setError(err.message || "Unable to enroll right now.");
     } finally {
       setEnrollingId(null);
     }
   };
 
-  // Unenroll student
-  const handleUnenroll = async (courseId) => {
-
-    if (!userId) {
-      setMessage("Please log in first.");
-      return;
-    }
-
-    const confirmUnenroll = window.confirm(
-      "Are you sure you want to unenroll from this course? Your saved lesson progress will also be deleted."
-    );
-
-    if (!confirmUnenroll) {
+  const handleUnenroll = async (course) => {
+    if (course.isAcademic) {
+      const next = academicEnrolled.filter((id) => id !== course.course_id);
+      setAcademicEnrolled(next);
+      saveEnrolledAcademicIds(next);
+      setMessage(`Removed ${course.course_name} from My Learning.`);
       return;
     }
 
     try {
-      setUnenrollingId(courseId);
+      setUnenrollingId(course.course_id);
       setMessage("");
       setError("");
-const response = await apiFetch(
-  "/api/courses/unenroll",
-  
-        {
-          method: "DELETE",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            userId: Number(userId),
-            courseId: Number(courseId)
-          })
-        }
-      );
-
+      const response = await apiFetch("/api/courses/unenroll", {
+        method: "DELETE",
+        body: JSON.stringify({
+          userId: Number(userId),
+          courseId: Number(course.course_id),
+        }),
+      });
       const data = await response.json();
-
       if (!response.ok) {
-        throw new Error(data.message || "Unenrollment failed.");
+        throw new Error(data.message || "Unenroll failed.");
       }
-
-      setEnrolledIds(prev =>
-        prev.filter(id => id !== Number(courseId))
-      );
-
-      setMessage(
-        "Successfully unenrolled! You can enroll again anytime."
-      );
-
+      setEnrolledIds((prev) => prev.filter((id) => id !== Number(course.course_id)));
+      setMessage("Unenrolled successfully.");
     } catch (err) {
-      console.log("Unenrollment Error:", err);
-      setError(err.message || "Unable to unenroll. Please try again.");
+      setError(err.message || "Unable to unenroll.");
     } finally {
       setUnenrollingId(null);
     }
   };
 
-  // Search and category filters
-  const filteredCourses = courses.filter((course) => {
+  const allCourses = [...courses, ...ACADEMIC_COURSES];
 
+  const filteredCourses = allCourses.filter((course) => {
     const matchesSearch =
-      course.course_name.toLowerCase().includes(search.toLowerCase()) ||
-      (course.description || "").toLowerCase().includes(search.toLowerCase());
+      !search.trim() ||
+      course.course_name?.toLowerCase().includes(search.toLowerCase()) ||
+      course.description?.toLowerCase().includes(search.toLowerCase()) ||
+      course.category?.toLowerCase().includes(search.toLowerCase());
 
     const matchesCategory =
       activeFilter === "All" ||
-      course.category === activeFilter;
+      (activeFilter === "Class 10–12" ? Boolean(course.isAcademic) : course.category === activeFilter);
 
     return matchesSearch && matchesCategory;
   });
 
   const categories = [
     "All",
-    ...new Set(courses.map(course => course.category).filter(Boolean))
+    "Class 10–12",
+    ...new Set(allCourses.map((course) => course.category).filter(Boolean)),
   ];
 
   return (
-
     <div className="courses-page">
-
-      {/* Header */}
       <div className="courses-header">
-
         <div>
           <span className="courses-eyebrow">
-            ✦ EXPAND YOUR SKILLS
+            <AppIcon name="sparkles" size={13} glow animate="pulse" style={{ color: "#22d3ee" }} />{" "}
+            CODING &amp; CLASS 10–12 STUDY HUB
           </span>
 
           <h1>
-            Explore <span>Courses</span>
+            Explore <span>Courses &amp; Notes</span>
           </h1>
 
           <p>
-            Discover new skills, learn at your own pace,
-            and build your future.
+            Learn programming skills or master Class 10th–12th subjects — Physics, Chemistry,
+            Biology, Math, English, Economics &amp; History — with complete revision notes.
           </p>
         </div>
 
         <div className="courses-header-count">
-          <span>{courses.length}</span>
+          <span>{allCourses.length}</span>
           <small>Available Courses</small>
         </div>
-
       </div>
 
-      {/* Search */}
       <div className="courses-toolbar">
-
         <div className="courses-search">
-          <span>⌕</span>
-
+          <AppIcon name="target" size={16} style={{ color: "#a78bfa" }} />
           <input
             type="text"
-            placeholder="Search courses..."
+            placeholder="Search Physics, Chemistry, Biology, English, React..."
             value={search}
-            onChange={e => setSearch(e.target.value)}
+            onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-
       </div>
 
-      {/* Category filters */}
       <div className="courses-filters">
-
-        {categories.map(category => (
-
+        {categories.map((category) => (
           <button
+            type="button"
             key={category}
-            className={
-              activeFilter === category ? "course-filter-active" : ""
-            }
+            className={activeFilter === category ? "course-filter-active" : ""}
             onClick={() => setActiveFilter(category)}
           >
             {category === "All" ? "All Courses" : category}
           </button>
-
         ))}
-
       </div>
 
-      {/* Messages */}
-      {message && (
-        <div className="courses-message success-message">
-          {message}
-        </div>
-      )}
+      {message && <div className="courses-message success-message">{message}</div>}
+      {error && <div className="courses-message error-message">{error}</div>}
 
-      {error && (
-        <div className="courses-message error-message">
-          {error}
-        </div>
-      )}
-
-      {/* Loading */}
-      {loading && (
-        <div className="courses-empty">
-          Loading courses...
-        </div>
-      )}
-
-      {/* Course cards */}
-      {!loading && !error && (
-
+      {loading ? (
+        <div className="courses-empty">Loading courses...</div>
+      ) : (
         <div className="courses-grid">
+          {filteredCourses.map((course) => {
+            const detail = course.isAcademic
+              ? { icon: course.icon, variant: course.variant }
+              : courseDetails[course.course_name] || { icon: "book", variant: "violet" };
 
-          {filteredCourses.map(course => {
-
-            const details = courseDetails[course.course_name] || {
-              icon: <AppIcon name="book" size={20} />,
-              color: "default"
-            };
-
-            const isEnrolled = enrolledIds.includes(
-              Number(course.course_id)
-            );
+            const isEnrolled = course.isAcademic
+              ? academicEnrolled.includes(course.course_id)
+              : enrolledIds.includes(Number(course.course_id));
 
             return (
-
               <div className="explore-course-card" key={course.course_id}>
-
                 <div className="explore-card-top">
-
-                  <div className={`explore-course-icon ${details.color}`}>
-                    {details.icon}
-                  </div>
-
-                  <span className="explore-course-category">
-                    {course.category}
-                  </span>
-
+                  <CosmicIconBadge
+                    name={detail.icon}
+                    size={20}
+                    variant={detail.variant}
+                    animate={detail.animate || ""}
+                  />
+                  <span className="explore-course-category">{course.category}</span>
                 </div>
+
+                {course.isAcademic && (
+                  <span className="academic-tag">
+                    <AppIcon name="graduate" size={12} /> Class 10–12 + Notes
+                  </span>
+                )}
 
                 <h2>{course.course_name}</h2>
-
-                <p className="explore-course-description">
-                  {course.description}
-                </p>
+                <p className="explore-course-description">{course.description}</p>
 
                 <div className="explore-course-meta">
-                  <span>▤ &nbsp;{course.total_lessons} Lessons</span>
-                  <span>◷ &nbsp;Self-paced</span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                    <AppIcon name="book" size={13} style={{ color: "#a78bfa" }} />{" "}
+                    {course.total_lessons} Chapters
+                  </span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                    <AppIcon name="clock" size={13} style={{ color: "#22d3ee" }} /> Notes Included
+                  </span>
                 </div>
 
-                <div className="explore-card-footer">
+                <div className="explore-card-footer" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                  <button
+                    type="button"
+                    className="course-notes-btn"
+                    style={{ width: "100%" }}
+                    onClick={() => navigate(`/course/${course.course_id}`)}
+                  >
+                    <AppIcon name="book" size={15} />
+                    {course.isAcademic ? "Open Notes & Chapters" : "Open Lessons & Notes"}
+                  </button>
 
                   {isEnrolled ? (
-
                     <div className="enrolled-actions">
-
-                      <button
-                        className="explore-enrolled-button"
-                        disabled
-                      >
-                        ✓ Enrolled
+                      <button type="button" className="explore-enrolled-button" disabled>
+                        <AppIcon name="check" size={14} /> Enrolled
                       </button>
-
                       <button
+                        type="button"
                         className="explore-enroll-button"
-                        onClick={() => handleUnenroll(course.course_id)}
-                        disabled={
-                          unenrollingId !== null ||
-                          enrollingId !== null
-                        }
+                        onClick={() => handleUnenroll(course)}
+                        disabled={unenrollingId !== null || enrollingId !== null}
                       >
-                        {unenrollingId === course.course_id
-                          ? "Unenrolling..."
-                          : "Unenroll"}
+                        {unenrollingId === course.course_id ? "Removing..." : "Unenroll"}
                       </button>
-
                     </div>
-
                   ) : (
-
                     <button
+                      type="button"
                       className="explore-enroll-button"
-                      onClick={() => handleEnroll(course.course_id)}
-                      disabled={
-                        enrollingId !== null ||
-                        unenrollingId !== null
-                      }
+                      onClick={() => handleEnroll(course)}
+                      disabled={enrollingId !== null || unenrollingId !== null}
                     >
-                      {enrollingId === course.course_id
-                        ? "Enrolling..."
-                        : "Enroll Now →"}
+                      {enrollingId === course.course_id ? "Enrolling..." : "Enroll Now →"}
                     </button>
-
                   )}
-
                 </div>
-
               </div>
-
             );
-
           })}
-
-          {filteredCourses.length === 0 && (
-            <div className="courses-empty">
-              No courses found. Try another search.
-            </div>
-          )}
-
         </div>
-
       )}
-
     </div>
-
   );
-
 }
 
 export default Courses;

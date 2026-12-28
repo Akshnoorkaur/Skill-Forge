@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from "react";
 import { apiFetch } from "../services/api";
+import AppIcon, { CosmicIconBadge } from "../components/AppIcon";
 import "../styles/SkillAssessment.css";
 
 function SkillAssessment() {
@@ -211,7 +212,9 @@ function SkillAssessment() {
     return (
       <div className="assessment-page">
         <div className="assessment-result">
-          <div className="result-icon">🏆</div>
+          <div className="result-icon">
+            <CosmicIconBadge name="trophy" size={30} variant="amber" animate="pulse" />
+          </div>
 
           <span className="assessment-eyebrow">
             ASSESSMENT COMPLETED
@@ -482,7 +485,7 @@ function SkillAssessment() {
         </div>
 
         <div className="assessment-heading-icon">
-          🧠
+          <CosmicIconBadge name="brain" size={26} variant="magenta" animate="float" />
         </div>
       </div>
 
@@ -500,7 +503,7 @@ function SkillAssessment() {
 
       <div className="assessment-overview">
         <div className="overview-card">
-          <div className="overview-icon purple">📚</div>
+          <CosmicIconBadge name="library" size={20} variant="violet" />
 
           <div>
             <strong>{assessmentData.length}</strong>
@@ -509,7 +512,7 @@ function SkillAssessment() {
         </div>
 
         <div className="overview-card">
-          <div className="overview-icon blue">⏱</div>
+          <CosmicIconBadge name="clock" size={20} variant="cyan" />
 
           <div>
             <strong>15 Min</strong>
@@ -518,7 +521,7 @@ function SkillAssessment() {
         </div>
 
         <div className="overview-card">
-          <div className="overview-icon orange">🎯</div>
+          <CosmicIconBadge name="target" size={20} variant="amber" />
 
           <div>
             <strong>Mixed</strong>
@@ -561,12 +564,12 @@ function SkillAssessment() {
             <h3>{assessment.title}</h3>
 
             <div className="assessment-card-details">
-              <span>
-                ❓ {assessment.total_questions} Questions
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                <AppIcon name="question" size={14} style={{ color: "#a78bfa" }} /> {assessment.total_questions} Questions
               </span>
 
-              <span>
-                ⏱ {assessment.duration_minutes} Minutes
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                <AppIcon name="clock" size={14} style={{ color: "#22d3ee" }} /> {assessment.duration_minutes} Minutes
               </span>
             </div>
 

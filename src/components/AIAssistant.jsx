@@ -88,7 +88,7 @@ export default function AIAssistant() {
     {
       id: "welcome",
       role: "assistant",
-      text: `Hey **${readUserName()}**! 👋 I'm **SkillForge AI**, your personal learning & career mentor. Ask me what to study next, to analyze your progress, for project ideas, or help with any page!`,
+      text: `Hey **${readUserName()}**! I'm **SkillForge AI**, your personal cosmic learning & career mentor. Ask me what to study next, to analyze your progress, for project ideas, or help with any page!`,
       actions: [
         { label: "My Learning", to: "/learning" },
         { label: "Settings", to: "/settings" },

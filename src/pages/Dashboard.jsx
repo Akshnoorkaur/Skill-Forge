@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { apiFetch } from "../services/api";
+import AppIcon, { CosmicIconBadge } from "../components/AppIcon";
 import "../styles/Dashboard.css";
 
 function Dashboard() {
@@ -98,26 +99,26 @@ function Dashboard() {
     const value = `${category || ""} ${name || ""}`.toLowerCase();
 
     if (value.includes("react")) {
-      return { icon: "⚛️", color: "react" };
+      return { icon: <AppIcon name="atom" size={18} animate="spin" />, color: "react" };
     }
 
     if (value.includes("node")) {
-      return { icon: "⬡", color: "node" };
+      return { icon: <AppIcon name="server" size={18} />, color: "node" };
     }
 
     if (value.includes("database") || value.includes("sql")) {
-      return { icon: "▤", color: "database" };
+      return { icon: <AppIcon name="database" size={18} />, color: "database" };
     }
 
     if (value.includes("python")) {
-      return { icon: "🐍", color: "node" };
+      return { icon: <AppIcon name="brain" size={18} />, color: "node" };
     }
 
     if (value.includes("java")) {
-      return { icon: "☕", color: "react" };
+      return { icon: <AppIcon name="code" size={18} />, color: "react" };
     }
 
-    return { icon: "📘", color: "database" };
+    return { icon: <AppIcon name="book" size={18} />, color: "database" };
   };
 
   return (
@@ -127,16 +128,17 @@ function Dashboard() {
 
       <section className="welcome-section">
 
-        <h1>
-          Good Morning, {user?.name || "Student"} 👋
+        <h1 className="cosmic-heading-row">
+          Good Morning, {user?.name || "Student"}{" "}
+          <AppIcon name="sparkles" size={26} glow animate="pulse" style={{ color: "#22d3ee" }} />
         </h1>
 
         <p>
           Keep going! You're doing great on your learning journey.
         </p>
 
-        <div className="dashboard-time">
-          ◷ &nbsp;
+        <div className="dashboard-time" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+          <AppIcon name="clock" size={14} style={{ color: "#a78bfa" }} />
           {time.toLocaleTimeString("en-IN")}
         </div>
 
@@ -158,7 +160,7 @@ function Dashboard() {
                 <h2>{stats.totalCourses}</h2>
                 <p>Courses Enrolled</p>
               </div>
-              <span className="stat-icon purple">▣</span>
+              <CosmicIconBadge name="library" size={18} variant="violet" />
             </div>
 
             <div className="stat-card">
@@ -166,7 +168,7 @@ function Dashboard() {
                 <h2>{stats.completedCourses}</h2>
                 <p>Courses Completed</p>
               </div>
-              <span className="stat-icon cyan">✓</span>
+              <CosmicIconBadge name="checkCircle" size={18} variant="cyan" />
             </div>
 
             <div className="stat-card">
@@ -410,8 +412,9 @@ function Dashboard() {
               <div className="goal-progress"></div>
             </div>
 
-            <p className="goal-message">
-              ⚡ &nbsp;Just 18 more minutes to reach your goal!
+            <p className="goal-message" style={{ display: "flex", alignItems: "center", gap: 6 }}>
+              <AppIcon name="zap" size={14} glow style={{ color: "#fbbf24" }} />
+              Just 18 more minutes to reach your goal!
             </p>
 
           </section>
@@ -421,7 +424,9 @@ function Dashboard() {
 
           <section className="streak-card">
 
-            <div className="streak-icon">🔥</div>
+            <div className="streak-icon">
+              <AppIcon name="flame" size={22} glow animate="pulse" style={{ color: "#fbbf24" }} />
+            </div>
 
             <div>
               <h3>Learning Streak</h3>

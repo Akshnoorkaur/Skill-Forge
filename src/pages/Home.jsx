@@ -313,7 +313,7 @@ function Home() {
       <header className="home-header">
         <nav className="home-nav" aria-label="Main navigation">
           <Link to="/" className="home-logo">
-            <AppIcon name="cubes" size={24} className="home-logo-svg" />
+            <AppIcon name="orbit" size={26} glow animate="spin" className="home-logo-svg" />
             <span>SkillForge</span>
           </Link>
 
@@ -444,7 +444,7 @@ function Home() {
       <section className="home-hero" id="top">
         <div className="hero-left">
           <span className="hero-badge">
-            <AppIcon name="bolt" size={14} />
+            <AppIcon name="sparkles" size={15} glow animate="pulse" style={{ color: "#22d3ee" }} />
             AI Powered Career Planning
           </span>
 
@@ -743,7 +743,7 @@ function Home() {
         <div className="footer-container">
           <div className="footer-brand">
             <h2 style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <AppIcon name="cubes" size={26} style={{ color: "#8B7BFF" }} /> SkillForge
+              <AppIcon name="orbit" size={26} glow animate="spin" style={{ color: "#22d3ee" }} /> SkillForge
             </h2>
 
             <p>

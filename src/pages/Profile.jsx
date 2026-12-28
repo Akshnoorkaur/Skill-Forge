@@ -1,9 +1,12 @@
 
 import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { apiFetch } from "../services/api";
+import AppIcon, { CosmicIconBadge } from "../components/AppIcon";
 import "../styles/Profile.css";
 
 const Profile = () => {
+    const navigate = useNavigate();
     const [user, setUser] = useState({});
     const [stats, setStats] = useState({});
     const [achievements, setAchievements] = useState([]);
@@ -119,15 +122,22 @@ apiFetch(`/api/progress/${userId}`)
                     <span>Student</span>
                 </div>
 
-                <button className="edit-profile-btn">
-                    ✏️ Edit Profile
+                <button
+                    type="button"
+                    className="edit-profile-btn"
+                    style={{ display: "inline-flex", alignItems: "center", gap: 8 }}
+                    onClick={() => navigate("/settings?tab=Account")}
+                >
+                    <AppIcon name="edit" size={16} /> Edit Profile
                 </button>
             </div>
 
             <div className="profile-content">
 
                 <div className="profile-card personal-card">
-                    <h2>👤 Personal Information</h2>
+                    <h2 className="cosmic-heading-row">
+                        <CosmicIconBadge name="user" size={16} variant="violet" /> Personal Information
+                    </h2>
 
                     <div className="profile-info">
                         <span>Full Name</span>
@@ -151,7 +161,9 @@ apiFetch(`/api/progress/${userId}`)
                 </div>
 
                 <div className="profile-card">
-                    <h2>📊 My Learning Stats</h2>
+                    <h2 className="cosmic-heading-row">
+                        <CosmicIconBadge name="analytics" size={16} variant="cyan" /> My Learning Stats
+                    </h2>
 
                     <div className="profile-stats">
                         <div className="profile-stat">
@@ -177,7 +189,9 @@ apiFetch(`/api/progress/${userId}`)
                 </div>
 
                 <div className="profile-card">
-                    <h2>🏆 My Achievements</h2>
+                    <h2 className="cosmic-heading-row">
+                        <CosmicIconBadge name="trophy" size={16} variant="amber" /> My Achievements
+                    </h2>
 
                     <div className="profile-achievements">
 
@@ -214,23 +228,57 @@ apiFetch(`/api/progress/${userId}`)
                 </div>
 
                 <div className="profile-card">
-                    <h2>⚙️ Account Settings</h2>
+                    <h2 className="cosmic-heading-row">
+                        <CosmicIconBadge name="settings" size={16} variant="emerald" /> Account Settings
+                    </h2>
 
-                    <div className="profile-setting">
-                        Edit Profile <span>→</span>
-                    </div>
+                    <button
+                        type="button"
+                        className="profile-setting"
+                        style={{ width: "100%", border: "none", cursor: "pointer", textAlign: "left" }}
+                        onClick={() => navigate("/settings?tab=Account")}
+                    >
+                        <span className="cosmic-heading-row">
+                            <CosmicIconBadge name="edit" size={14} variant="violet" /> Edit Profile
+                        </span>
+                        <AppIcon name="arrowRight" size={16} />
+                    </button>
 
-                    <div className="profile-setting">
-                        Change Password <span>→</span>
-                    </div>
+                    <button
+                        type="button"
+                        className="profile-setting"
+                        style={{ width: "100%", border: "none", cursor: "pointer", textAlign: "left" }}
+                        onClick={() => navigate("/settings?tab=Security")}
+                    >
+                        <span className="cosmic-heading-row">
+                            <CosmicIconBadge name="lock" size={14} variant="emerald" /> Change Password
+                        </span>
+                        <AppIcon name="arrowRight" size={16} />
+                    </button>
 
-                    <div className="profile-setting">
-                        Notification Preferences <span>→</span>
-                    </div>
+                    <button
+                        type="button"
+                        className="profile-setting"
+                        style={{ width: "100%", border: "none", cursor: "pointer", textAlign: "left" }}
+                        onClick={() => navigate("/settings?tab=Notifications")}
+                    >
+                        <span className="cosmic-heading-row">
+                            <CosmicIconBadge name="bell" size={14} variant="amber" /> Notification Preferences
+                        </span>
+                        <AppIcon name="arrowRight" size={16} />
+                    </button>
 
-                    <div className="profile-setting">
-                        Privacy Settings <span>→</span>
-                    </div>
+                    <button
+                        type="button"
+                        className="profile-setting"
+                        style={{ width: "100%", border: "none", cursor: "pointer", textAlign: "left" }}
+                        onClick={() => navigate("/settings?tab=Privacy")}
+                    >
+                        <span className="cosmic-heading-row">
+                            <CosmicIconBadge name="shield" size={14} variant="cyan" /> Privacy Settings
+                        </span>
+                        <AppIcon name="arrowRight" size={16} />
+                    </button>
                 </div>
 
             </div>

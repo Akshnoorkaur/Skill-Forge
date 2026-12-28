@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import { apiFetch } from "../services/api";
+import AppIcon, { CosmicIconBadge } from "../components/AppIcon";
 import "../styles/Progress.css";
 function getLoggedInUserId() {
     try {
@@ -155,7 +156,7 @@ function Progress() {
                 </div>
 
                 <div className="progress-header-icon">
-                    <span>📈</span>
+                    <CosmicIconBadge name="trendUp" size={24} variant="cyan" animate="pulse" />
                 </div>
             </div>
 
@@ -164,28 +165,28 @@ function Progress() {
             <div className="progress-stats">
 
                 <div className="progress-stat-card">
-                    <div className="stat-icon purple-icon">📚</div>
+                    <CosmicIconBadge name="library" size={20} variant="violet" />
                     <p>Courses Enrolled</p>
                     <h2>{summary.totalCourses}</h2>
                     <span>Active learning courses</span>
                 </div>
 
                 <div className="progress-stat-card">
-                    <div className="stat-icon green-icon">🏆</div>
+                    <CosmicIconBadge name="trophy" size={20} variant="emerald" />
                     <p>Courses Completed</p>
                     <h2>{summary.completedCourses}</h2>
                     <span>Successfully finished</span>
                 </div>
 
                 <div className="progress-stat-card">
-                    <div className="stat-icon blue-icon">📖</div>
+                    <CosmicIconBadge name="book" size={20} variant="cyan" />
                     <p>Lessons Completed</p>
                     <h2>{summary.completedLessons}</h2>
                     <span>Out of {summary.totalLessons} lessons</span>
                 </div>
 
                 <div className="progress-stat-card">
-                    <div className="stat-icon orange-icon">⏱️</div>
+                    <CosmicIconBadge name="clock" size={20} variant="amber" />
                     <p>Learning Time</p>
                     <h2>{summary.learningHours}h</h2>
                     <span>Total time spent learning</span>

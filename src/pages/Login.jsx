@@ -60,7 +60,10 @@ function Login() {
 
       <div className="login-container">
         <div className="left">
-          <h1>Welcome Back 👋</h1>
+          <h1 className="cosmic-heading-row">
+            Welcome Back{" "}
+            <AppIcon name="sparkles" size={32} glow animate="pulse" style={{ color: "#22d3ee" }} />
+          </h1>
 
           <p>
             Continue your learning journey and track your Career Readiness

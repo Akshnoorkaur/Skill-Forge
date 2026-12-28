@@ -1,7 +1,21 @@
 import { NavLink } from "react-router-dom";
-import AppIcon from "./AppIcon";
+import AppIcon, { CosmicIconBadge } from "./AppIcon";
 import { clearAuthSession } from "../services/api";
 import "../styles/Sidebar.css";
+
+const NAV_ITEMS = [
+  { to: "/dashboard", label: "Dashboard", icon: "home", variant: "violet" },
+  { to: "/roadmap", label: "Career Roadmap", icon: "map", variant: "cyan" },
+  { to: "/courses", label: "Explore Courses", icon: "book", variant: "magenta" },
+  { to: "/learning", label: "My Learning", icon: "library", variant: "violet" },
+  { to: "/learning-insights", label: "Learning Insights", icon: "analytics", variant: "cyan" },
+  { to: "/achievements", label: "Achievements", icon: "trophy", variant: "amber" },
+  { to: "/progress", label: "Progress", icon: "trendUp", variant: "emerald" },
+  { to: "/assessment", label: "Skill Assessment", icon: "brain", variant: "magenta" },
+  { to: "/recommendations", label: "Recommendations", icon: "sparkles", variant: "cyan" },
+  { to: "/profile", label: "Profile", icon: "user", variant: "violet" },
+  { to: "/settings", label: "Settings", icon: "settings", variant: "emerald" },
+];
 
 function Sidebar({ open = false, onClose }) {
   const handleLinkClick = () => {
@@ -11,7 +25,10 @@ function Sidebar({ open = false, onClose }) {
   return (
     <aside className={`sidebar ${open ? "sidebar-open" : ""}`}>
       <div className="sidebar-brand-row">
-        <div className="brand">🎓 SkillForge</div>
+        <div className="brand">
+          <CosmicIconBadge name="orbit" size={18} variant="cyan" animate="spin" />
+          <span>SkillForge</span>
+        </div>
         <button
           type="button"
           className="sidebar-close-btn"
@@ -23,17 +40,12 @@ function Sidebar({ open = false, onClose }) {
       </div>
 
       <nav className="sidebar-nav">
-        <NavLink to="/dashboard" onClick={handleLinkClick}>🏠 Dashboard</NavLink>
-        <NavLink to="/roadmap" onClick={handleLinkClick}>🗺️ Career Roadmap</NavLink>
-        <NavLink to="/courses" onClick={handleLinkClick}>📖 Explore Courses</NavLink>
-        <NavLink to="/learning" onClick={handleLinkClick}>📚 My Learning</NavLink>
-        <NavLink to="/learning-insights" onClick={handleLinkClick}>📊 Learning Insights</NavLink>
-        <NavLink to="/achievements" onClick={handleLinkClick}>🏆 Achievements</NavLink>
-        <NavLink to="/progress" onClick={handleLinkClick}>📈 Progress</NavLink>
-        <NavLink to="/assessment" onClick={handleLinkClick}>🧠 Skill Assessment</NavLink>
-        <NavLink to="/recommendations" onClick={handleLinkClick}>✨ Recommendations</NavLink>
-        <NavLink to="/profile" onClick={handleLinkClick}>👤 Profile</NavLink>
-        <NavLink to="/settings" onClick={handleLinkClick}>⚙️ Settings</NavLink>
+        {NAV_ITEMS.map((item) => (
+          <NavLink key={item.to} to={item.to} onClick={handleLinkClick}>
+            <CosmicIconBadge name={item.icon} size={15} variant={item.variant} />
+            <span>{item.label}</span>
+          </NavLink>
+        ))}
       </nav>
 
       <div className="sidebar-bottom">
@@ -44,7 +56,8 @@ function Sidebar({ open = false, onClose }) {
             handleLinkClick();
           }}
         >
-          ↪ Logout
+          <CosmicIconBadge name="logout" size={15} variant="magenta" />
+          <span>Logout</span>
         </NavLink>
       </div>
     </aside>

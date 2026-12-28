@@ -96,7 +96,10 @@ function SignUp() {
 
         <div className="signUp-left">
 
-          <h1>Join SkillForge 🚀</h1>
+          <h1 className="cosmic-heading-row">
+            Join SkillForge{" "}
+            <AppIcon name="rocket" size={32} glow animate="float" style={{ color: "#e879f9" }} />
+          </h1>
 
           <p>
             Create your account and start building your

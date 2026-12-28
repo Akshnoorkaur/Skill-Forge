@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { apiFetch } from "../services/api";
+import AppIcon from "../components/AppIcon";
 import "../styles/Learning.css";
 import { useNavigate } from "react-router-dom";
 
@@ -16,27 +17,27 @@ function Learning() {
   const courseDetails = {
     "Java Programming": {
       progress: 45,
-      icon: "♨",
+      icon: <AppIcon name="code" size={20} />,
       color: "java"
     },
     "Python": {
       progress: 30,
-      icon: "🐍",
+      icon: <AppIcon name="brain" size={20} />,
       color: "python"
     },
     "React.js": {
       progress: 0,
-      icon: "⚛",
+      icon: <AppIcon name="atom" size={20} animate="spin" />,
       color: "react"
     },
     "HTML & CSS": {
       progress: 100,
-      icon: "▣",
+      icon: <AppIcon name="globe" size={20} />,
       color: "html"
     },
     "SQL & Database": {
       progress: 0,
-      icon: "▤",
+      icon: <AppIcon name="database" size={20} />,
       color: "sql"
     }
   };
@@ -68,7 +69,7 @@ useEffect(() => {
 
         const details = courseDetails[course.course_name] || {
           progress: 0,
-          icon: "📚",
+          icon: <AppIcon name="book" size={20} />,
           color: "java"
         };
 

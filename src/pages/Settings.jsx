@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { apiFetch, clearAuthSession } from "../services/api";
 import { checkPasswordStrength } from "../utils/password";
 import PasswordRules from "../components/PasswordRules";
-import AppIcon from "../components/AppIcon";
+import AppIcon, { CosmicIconBadge } from "../components/AppIcon";
 import "../styles/Settings.css";
 
 const DEFAULT_NOTIFICATIONS = {
@@ -33,7 +34,24 @@ function readStoredUser() {
 }
 
 function Settings() {
-  const [activeTab, setActiveTab] = useState("Account");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const validTabs = ["Account", "Notifications", "Privacy", "Appearance", "Security"];
+  const initialTab = validTabs.includes(searchParams.get("tab"))
+    ? searchParams.get("tab")
+    : "Account";
+  const [activeTab, setActiveTabState] = useState(initialTab);
+
+  const setActiveTab = (tab) => {
+    setActiveTabState(tab);
+    setSearchParams({ tab }, { replace: true });
+  };
+
+  useEffect(() => {
+    const paramTab = searchParams.get("tab");
+    if (paramTab && validTabs.includes(paramTab) && paramTab !== activeTab) {
+      setActiveTabState(paramTab);
+    }
+  }, [searchParams]);
   const [user, setUser] = useState(readStoredUser);
   const userId = user?.user_id || user?.id;
 
@@ -89,11 +107,11 @@ function Settings() {
   const [passFeedback, setPassFeedback] = useState({ type: "", text: "" });
 
   const settingsMenu = [
-    { name: "Account", icon: "👤" },
-    { name: "Notifications", icon: "🔔" },
-    { name: "Privacy", icon: "🛡️" },
-    { name: "Appearance", icon: "🎨" },
-    { name: "Security", icon: "🔒" },
+    { name: "Account", icon: "user", variant: "violet" },
+    { name: "Notifications", icon: "bell", variant: "amber" },
+    { name: "Privacy", icon: "shield", variant: "cyan" },
+    { name: "Appearance", icon: "palette", variant: "magenta" },
+    { name: "Security", icon: "lock", variant: "emerald" },
   ];
 
   // Fetch saved preferences from backend on mount
@@ -765,8 +783,8 @@ function Settings() {
               className={`settings-nav-item ${activeTab === item.name ? "active" : ""}`}
               onClick={() => setActiveTab(item.name)}
             >
-              <span>{item.icon}</span>
-              {item.name}
+              <CosmicIconBadge name={item.icon} size={15} variant={item.variant} />
+              <span>{item.name}</span>
             </button>
           ))}
         </div>

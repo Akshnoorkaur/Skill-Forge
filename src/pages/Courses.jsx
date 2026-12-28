@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { apiFetch } from "../services/api";
+import AppIcon, { CosmicIconBadge } from "../components/AppIcon";
 import "../styles/Courses.css";
 
 function Courses() {
@@ -29,11 +30,11 @@ function Courses() {
 
   // Course icons and colors
   const courseDetails = {
-    "Java Programming": { icon: "♨", color: "java" },
-    "Python": { icon: "🐍", color: "python" },
-    "React.js": { icon: "⚛", color: "react" },
-    "HTML & CSS": { icon: "▣", color: "html" },
-    "SQL & Database": { icon: "▤", color: "sql" }
+    "Java Programming": { icon: <AppIcon name="code" size={20} />, color: "java" },
+    "Python": { icon: <AppIcon name="brain" size={20} />, color: "python" },
+    "React.js": { icon: <AppIcon name="atom" size={20} animate="spin" />, color: "react" },
+    "HTML & CSS": { icon: <AppIcon name="globe" size={20} />, color: "html" },
+    "SQL & Database": { icon: <AppIcon name="database" size={20} />, color: "sql" }
   };
 
   // Fetch all courses and student's enrollments
@@ -307,7 +308,7 @@ const response = await apiFetch(
           {filteredCourses.map(course => {
 
             const details = courseDetails[course.course_name] || {
-              icon: "📚",
+              icon: <AppIcon name="book" size={20} />,
               color: "default"
             };
 

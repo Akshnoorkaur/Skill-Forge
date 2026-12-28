@@ -1,0 +1,376 @@
+/* ==================== SKILLFORGE COSMIC THEME ==================== */
+
+:root {
+  --cosmic-void: #03040e;
+  --cosmic-deep: #070a1e;
+  --cosmic-indigo: #6366f1;
+  --cosmic-violet: #8b5cf6;
+  --cosmic-magenta: #e879f9;
+  --cosmic-cyan: #22d3ee;
+  --cosmic-emerald: #34d399;
+  --cosmic-amber: #fbbf24;
+  --cosmic-glass: rgba(12, 16, 38, 0.72);
+  --cosmic-border: rgba(167, 139, 250, 0.22);
+}
+
+/* Global Deep-Space Canvas with Animated Twinkling Starfield */
+html,
+body {
+  background: var(--cosmic-void) !important;
+  color: #f8fafc;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% -10%, rgba(139, 92, 246, 0.26), transparent 55%),
+    radial-gradient(ellipse 65% 45% at 88% 12%, rgba(34, 211, 238, 0.14), transparent 52%),
+    radial-gradient(ellipse 70% 50% at 75% 95%, rgba(232, 121, 249, 0.14), transparent 55%),
+    linear-gradient(180deg, #03040e 0%, #070a1e 50%, #040511 100%) !important;
+  background-attachment: fixed;
+}
+
+/* Layered Drifting Starfield */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::before {
+  background-image:
+    radial-gradient(1.3px 1.3px at 12% 18%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 26% 42%, rgba(196, 181, 253, 0.75), transparent),
+    radial-gradient(1.5px 1.5px at 44% 12%, rgba(34, 211, 238, 0.8), transparent),
+    radial-gradient(1.2px 1.2px at 62% 28%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1px 1px at 78% 15%, rgba(232, 121, 249, 0.75), transparent),
+    radial-gradient(1.4px 1.4px at 90% 38%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 8% 72%, rgba(167, 139, 250, 0.7), transparent),
+    radial-gradient(1.3px 1.3px at 34% 82%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.1px 1.1px at 56% 66%, rgba(34, 211, 238, 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 74% 78%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 86% 62%, rgba(232, 121, 249, 0.7), transparent),
+    radial-gradient(1.2px 1.2px at 18% 92%, rgba(255, 255, 255, 0.65), transparent);
+  background-size: 520px 520px;
+  opacity: 0.62;
+  animation: cosmicTwinkle 7s ease-in-out infinite alternate;
+}
+
+body::after {
+  background-image:
+    radial-gradient(1px 1px at 15% 32%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.4px 1.4px at 48% 54%, rgba(196, 181, 253, 0.65), transparent),
+    radial-gradient(1px 1px at 82% 48%, rgba(34, 211, 238, 0.6), transparent),
+    radial-gradient(1.3px 1.3px at 32% 68%, rgba(232, 121, 249, 0.6), transparent),
+    radial-gradient(1.1px 1.1px at 66% 88%, rgba(255, 255, 255, 0.6), transparent);
+  background-size: 680px 680px;
+  opacity: 0.4;
+  animation: cosmicDrift 85s linear infinite;
+}
+
+@keyframes cosmicTwinkle {
+  0% { opacity: 0.42; }
+  50% { opacity: 0.78; }
+  100% { opacity: 0.5; }
+}
+
+@keyframes cosmicDrift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-680px); }
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Override flat dark backgrounds so cosmic starfield & nebulae breathe through */
+.home-page,
+.login-page,
+.signUp-page,
+.dashboard-layout {
+  background: transparent !important;
+}
+
+.home-header {
+  background: rgba(5, 7, 22, 0.78) !important;
+  border-bottom: 1px solid rgba(167, 139, 250, 0.22) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.42);
+}
+
+.home-blur.blur-one,
+.login-page .blur1 {
+  background: radial-gradient(circle, #7c3aed, #22d3ee 75%, transparent) !important;
+  opacity: 0.34 !important;
+}
+
+.home-blur.blur-two,
+.login-page .blur2 {
+  background: radial-gradient(circle, #e879f9, #6366f1 70%, transparent) !important;
+  opacity: 0.28 !important;
+}
+
+/* Cosmic Glass Cards with Shimmer Border Hover */
+.home-page .track-card,
+.home-page .stat-card,
+.home-page .feature-card,
+.home-page .career-card,
+.home-page .testimonial-card,
+.home-page .preview-card,
+.home-page .gap-preview-card,
+.login-container,
+.signUp-container {
+  background: rgba(12, 16, 38, 0.74) !important;
+  border: 1px solid rgba(167, 139, 250, 0.2) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.home-page .track-card:hover,
+.home-page .stat-card:hover,
+.home-page .feature-card:hover,
+.home-page .career-card:hover,
+.home-page .testimonial-card:hover {
+  border-color: rgba(34, 211, 238, 0.5) !important;
+  box-shadow:
+    0 20px 50px rgba(124, 58, 237, 0.28),
+    0 0 28px rgba(34, 211, 238, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Cosmic Gradient Buttons with Sweeping Sheen */
+.home-signup,
+.home-btn-primary,
+.gap-button,
+.cta-button,
+.ai-fab,
+.settings-primary-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 48%, #c026d3 100%) !important;
+  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.42), 0 0 22px rgba(34, 211, 238, 0.14);
+}
+
+.cta-button {
+  background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%) !important;
+  color: #4c1d95 !important;
+}
+
+.home-btn-primary::after,
+.home-signup::after,
+.gap-button::after,
+.settings-primary-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.home-btn-primary:hover::after,
+.home-signup:hover::after,
+.gap-button:hover::after,
+.settings-primary-btn:hover::after {
+  left: 140%;
+}
+
+/* Cosmic Orbit Glow Upgrade */
+.orbit-center {
+  background: radial-gradient(circle at 30% 25%, rgba(139, 92, 246, 0.36), rgba(8, 11, 28, 0.94)) !important;
+  border: 1.5px solid rgba(34, 211, 238, 0.55) !important;
+  box-shadow:
+    0 0 55px rgba(139, 92, 246, 0.45),
+    0 0 26px rgba(34, 211, 238, 0.25),
+    inset 0 0 28px rgba(167, 139, 250, 0.22) !important;
+}
+
+.orbit-center h2 {
+  background: linear-gradient(135deg, #ffffff, #a78bfa 45%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+.orbit-ring {
+  border-color: rgba(167, 139, 250, 0.22) !important;
+}
+
+.orbit-ring.ring-two {
+  border-color: rgba(34, 211, 238, 0.28) !important;
+}
+
+.orbit-node {
+  background: rgba(10, 14, 34, 0.9) !important;
+  border: 1px solid rgba(167, 139, 250, 0.42) !important;
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.32);
+}
+
+.orbit-node:hover {
+  border-color: #22d3ee !important;
+  background: linear-gradient(135deg, #6d28d9, #0891b2) !important;
+  box-shadow: 0 0 28px rgba(34, 211, 238, 0.55) !important;
+}
+
+/* ==================== INTERACTIVE SVG ICONS & BADGES ==================== */
+
+.sf-icon {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease, filter 0.22s ease;
+}
+
+.sf-icon-glow {
+  filter: drop-shadow(0 0 7px rgba(139, 92, 246, 0.7));
+}
+
+.sf-icon-pulse {
+  animation: sfIconPulse 2.6s ease-in-out infinite;
+}
+
+.sf-icon-float {
+  animation: sfIconFloat 3.4s ease-in-out infinite;
+}
+
+.sf-icon-spin {
+  animation: sfIconSpin 12s linear infinite;
+}
+
+@keyframes sfIconPulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(139, 92, 246, 0.45)); }
+  50% { transform: scale(1.12); filter: drop-shadow(0 0 11px rgba(34, 211, 238, 0.85)); }
+}
+
+@keyframes sfIconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes sfIconSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Interactive Cosmic Icon Badge */
+.cosmic-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.cosmic-icon-violet {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(99, 102, 241, 0.16));
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  color: #c4b5fd;
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.22);
+}
+
+.cosmic-icon-cyan {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.25), rgba(59, 130, 246, 0.16));
+  border: 1px solid rgba(34, 211, 238, 0.38);
+  color: #67e8f9;
+  box-shadow: 0 4px 14px rgba(34, 211, 238, 0.2);
+}
+
+.cosmic-icon-magenta {
+  background: linear-gradient(135deg, rgba(232, 121, 249, 0.26), rgba(139, 92, 246, 0.18));
+  border: 1px solid rgba(232, 121, 249, 0.38);
+  color: #f5d0fe;
+  box-shadow: 0 4px 14px rgba(232, 121, 249, 0.2);
+}
+
+.cosmic-icon-emerald {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.26), rgba(16, 185, 129, 0.14));
+  border: 1px solid rgba(52, 211, 153, 0.38);
+  color: #6ee7b7;
+  box-shadow: 0 4px 14px rgba(52, 211, 153, 0.2);
+}
+
+.cosmic-icon-amber {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.26), rgba(245, 158, 11, 0.14));
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  color: #fde68a;
+  box-shadow: 0 4px 14px rgba(251, 191, 36, 0.22);
+}
+
+/* Interactive hover reaction whenever parent button/link/card is hovered */
+a:hover > .cosmic-icon-badge,
+button:hover > .cosmic-icon-badge,
+.feature-card:hover .cosmic-icon-badge,
+.track-card:hover .cosmic-icon-badge,
+.career-card:hover .cosmic-icon-badge,
+.stat-card:hover .cosmic-icon-badge,
+.settings-nav-item:hover .cosmic-icon-badge,
+.sidebar-nav a:hover .cosmic-icon-badge {
+  transform: scale(1.12) rotate(-6deg);
+  border-color: rgba(34, 211, 238, 0.65);
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.5), 0 0 10px rgba(34, 211, 238, 0.35);
+}
+
+a:hover > .sf-icon,
+button:hover > .sf-icon,
+.track-card:hover .track-card-svg,
+.feature-card:hover .feature-card-svg,
+.career-card:hover .career-card-svg {
+  transform: scale(1.14) rotate(-5deg);
+  color: #22d3ee !important;
+  filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.65));
+}
+
+/* Sidebar interactive icon links */
+.sidebar-nav a,
+.sidebar-bottom a {
+  display: flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+}
+
+.sidebar-nav a.active .cosmic-icon-badge {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.35);
+}
+
+.sidebar .brand {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Settings interactive icon tabs */
+.settings-nav-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.settings-nav-item.active .cosmic-icon-badge {
+  background: linear-gradient(135deg, #6d28d9, #0891b2);
+  color: #fff;
+  border-color: rgba(34, 211, 238, 0.6);
+}
+
+/* Section heading icon row */
+.cosmic-heading-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Smooth glowing CTA banner */
+.home-cta {
+  background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 45%, #0e7490 100%) !important;
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  box-shadow: 0 28px 80px rgba(109, 40, 217, 0.38), 0 0 40px rgba(34, 211, 238, 0.14);
+}

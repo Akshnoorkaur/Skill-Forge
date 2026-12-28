@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { apiFetch } from "../services/api";
+import AppIcon, { CosmicIconBadge } from "../components/AppIcon";
 import "../styles/Recommendations.css";
 
 function Recommendations() {
@@ -84,13 +85,13 @@ function Recommendations() {
   const getCourseIcon = (name) => {
     const lower = name.toLowerCase();
 
-    if (lower.includes("java")) return "☕";
-    if (lower.includes("python")) return "🐍";
-    if (lower.includes("react")) return "⚛️";
-    if (lower.includes("html") || lower.includes("css")) return "🌐";
-    if (lower.includes("sql") || lower.includes("database")) return "🗄️";
+    if (lower.includes("java")) return <AppIcon name="code" size={20} />;
+    if (lower.includes("python")) return <AppIcon name="brain" size={20} />;
+    if (lower.includes("react")) return <AppIcon name="atom" size={20} animate="spin" />;
+    if (lower.includes("html") || lower.includes("css")) return <AppIcon name="globe" size={20} />;
+    if (lower.includes("sql") || lower.includes("database")) return <AppIcon name="database" size={20} />;
 
-    return "💻";
+    return <AppIcon name="laptop" size={20} />;
   };
 
   const getCourseDescription = (course) =>
@@ -486,7 +487,9 @@ function Recommendations() {
         <div className="hero-decoration">
           <div className="hero-circle circle-one"></div>
           <div className="hero-circle circle-two"></div>
-          <div className="hero-emoji">🚀</div>
+          <div className="hero-emoji">
+            <AppIcon name="rocket" size={44} glow animate="float" style={{ color: "#22d3ee" }} />
+          </div>
           <span className="hero-star star-one">✦</span>
           <span className="hero-star star-two">✧</span>
         </div>
@@ -496,7 +499,7 @@ function Recommendations() {
       <section className="recommendation-stats">
 
         <div className="recommendation-stat-card">
-          <div className="stat-icon purple">📚</div>
+          <CosmicIconBadge name="library" size={20} variant="violet" />
           <div>
             <h3>{enrolledCourses.length}</h3>
             <p>Enrolled Courses</p>
@@ -504,7 +507,7 @@ function Recommendations() {
         </div>
 
         <div className="recommendation-stat-card">
-          <div className="stat-icon blue">🎯</div>
+          <CosmicIconBadge name="target" size={20} variant="cyan" />
           <div>
             <h3>{activeCourses.length}</h3>
             <p>In Progress</p>
@@ -512,7 +515,7 @@ function Recommendations() {
         </div>
 
         <div className="recommendation-stat-card">
-          <div className="stat-icon green">🏆</div>
+          <CosmicIconBadge name="trophy" size={20} variant="emerald" />
           <div>
             <h3>{completedCourses.length}</h3>
             <p>Completed</p>
@@ -520,7 +523,7 @@ function Recommendations() {
         </div>
 
         <div className="recommendation-stat-card">
-          <div className="stat-icon orange">✨</div>
+          <CosmicIconBadge name="sparkles" size={20} variant="amber" animate="pulse" />
           <div>
             <h3>{recommendedCourses.length}</h3>
             <p>New Suggestions</p>

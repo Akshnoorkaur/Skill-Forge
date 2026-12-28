@@ -1,5 +1,6 @@
 
 import React, { useState } from "react";
+import AppIcon, { CosmicIconBadge } from "../components/AppIcon";
 import "../styles/CareerRoadmap.css";
 
 function CareerRoadmap() {
@@ -69,9 +70,7 @@ const handleComplete = (index) => {
       <div className="roadmap-overview">
 
         <div className="overview-card">
-          <div className="overview-icon purple">
-            <i className="fa-solid fa-chart-line"></i>
-          </div>
+          <CosmicIconBadge name="trendUp" size={20} variant="violet" />
           <div>
             <p>Overall Progress</p>
             <h2>{progressPercent}%</h2>
@@ -79,9 +78,7 @@ const handleComplete = (index) => {
         </div>
 
         <div className="overview-card">
-          <div className="overview-icon green">
-            <i className="fa-solid fa-circle-check"></i>
-          </div>
+          <CosmicIconBadge name="checkCircle" size={20} variant="emerald" />
           <div>
             <p>Completed Phases</p>
             <h2>{completedCount} / {totalPhases}</h2>
@@ -89,9 +86,7 @@ const handleComplete = (index) => {
         </div>
 
         <div className="overview-card">
-          <div className="overview-icon blue">
-            <i className="fa-solid fa-spinner"></i>
-          </div>
+          <CosmicIconBadge name="orbit" size={20} variant="cyan" animate="spin" />
           <div>
             <p>In Progress</p>
             <h2>{inProgressCount}</h2>
@@ -99,9 +94,7 @@ const handleComplete = (index) => {
         </div>
 
         <div className="overview-card">
-          <div className="overview-icon orange">
-            <i className="fa-solid fa-flag"></i>
-          </div>
+          <CosmicIconBadge name="rocket" size={20} variant="amber" />
           <div>
             <p>Upcoming Phases</p>
             <h2>{upcomingCount}</h2>

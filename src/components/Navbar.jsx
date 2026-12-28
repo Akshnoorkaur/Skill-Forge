@@ -59,7 +59,7 @@ function Navbar({ title, onMenuToggle }) {
           aria-label="Notification settings"
           title="Notification preferences"
         >
-          🔔
+          <AppIcon name="bell" size={17} glow animate="pulse" style={{ color: "#c4b5fd" }} />
         </Link>
 
         <Link to="/profile" className="user-info" title="View profile">
